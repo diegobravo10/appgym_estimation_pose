@@ -1,0 +1,733 @@
+# Plan de desarrollo y actualización de la plataforma web APPGYM
+
+Quiero desarrollar y ampliar la plataforma web APPGYM de mi proyecto de tesis, orientada al análisis, evaluación y corrección de la técnica de ejecución de ejercicios de gimnasio mediante visión artificial.
+
+Actualmente, el proyecto cuenta con una interfaz web y módulos de procesamiento desarrollados en Python. La finalidad es integrar ambos componentes y construir una plataforma completa, funcional, intuitiva y preparada para incorporar los algoritmos que se están desarrollando para la investigación.
+
+## 1. Análisis del proyecto existente
+
+Antes de realizar cualquier modificación, revisar completamente el proyecto actual e identificar:
+
+- Estructura del frontend y backend.
+- Tecnologías y dependencias utilizadas.
+- Componentes visuales existentes.
+- Funcionalidades implementadas.
+- Módulos de procesamiento en Python.
+- Algoritmos disponibles y pendientes.
+- Métodos actuales de comunicación entre frontend y backend.
+- Código que puede reutilizarse.
+- Posibles problemas de arquitectura y rendimiento.
+
+No eliminar funcionalidades que ya funcionan ni duplicar innecesariamente los módulos existentes.
+
+## 2. Diseño e identidad visual
+
+Mantener la identidad visual actual de APPGYM, tomando como referencia la interfaz existente.
+
+Conservar una apariencia deportiva, tecnológica, moderna, profesional y minimalista.
+
+Utilizar como referencia la siguiente paleta de colores:
+
+- Azul oscuro (#141B25): fondos principales y secciones oscuras.
+- Amarillo (#F5C318): botones principales, elementos activos y detalles visuales.
+- Blanco (#FFFFFF): tarjetas, superficies claras y textos sobre fondos oscuros.
+- Gris (#9CA3AF): descripciones y textos secundarios.
+- Azul grisáceo (#27313F): bordes, paneles secundarios y separadores.
+
+Estos colores son referenciales. Revisar los estilos actuales y reutilizar los valores originales del proyecto cuando corresponda.
+
+Utilizar verde, rojo y naranja únicamente para comunicar estados de evaluación, advertencias y errores, sin modificar la identidad visual principal.
+
+Mantener:
+
+- El nombre y logotipo de APPGYM.
+- La combinación de amarillo y azul oscuro.
+- La tipografía existente, siempre que sea adecuada.
+- Los botones con bordes redondeados.
+- Los títulos grandes y destacados.
+- Las secciones claras y oscuras.
+- Los iconos sencillos y consistentes.
+- Una distribución ordenada de los elementos.
+- Espaciados adecuados.
+- Animaciones y transiciones discretas.
+
+Evitar el uso excesivo de degradados, sombras, animaciones, colores adicionales y elementos decorativos innecesarios.
+
+Centralizar los colores, tamaños, tipografías y estilos mediante variables CSS o el sistema de diseño utilizado actualmente.
+
+La interfaz deberá ser responsive y funcionar correctamente en computadoras, tablets y dispositivos móviles, considerando tanto orientación vertical como horizontal.
+
+## 3. Estructura de navegación
+
+Organizar la plataforma en dos áreas principales.
+
+Área pública:
+
+- Inicio.
+- Ejercicios.
+- Cómo funciona.
+- Información de la herramienta.
+- Iniciar sesión.
+- Registrarse.
+- Analizar ejercicio.
+
+Área privada:
+
+- Panel principal.
+- Catálogo de ejercicios.
+- Analizar técnica.
+- Cargar video.
+- Historial.
+- Mi progreso.
+- Perfil.
+- Configuración.
+- Cerrar sesión.
+
+Considerar una navegación lateral para el área privada en computadoras y una navegación adaptable para dispositivos móviles.
+
+Mantener la misma identidad visual en todas las páginas.
+
+## 4. Página principal
+
+Reutilizar y mejorar la página principal existente.
+
+Conservar el concepto visual actual, incluyendo el mensaje principal:
+
+“Mejora tu técnica. Entrena con confianza.”
+
+La página deberá incluir:
+
+- Presentación de APPGYM.
+- Descripción de la herramienta.
+- Imagen o video demostrativo.
+- Botón para explorar ejercicios.
+- Botón para analizar la técnica.
+- Explicación del funcionamiento.
+- Ejercicios compatibles.
+- Beneficios de la herramienta.
+- Información sobre el análisis mediante inteligencia artificial.
+- Recomendaciones de uso.
+- Alcances y limitaciones del sistema.
+- Acceso al inicio de sesión y registro.
+
+Explicar que APPGYM es una herramienta de asistencia para mejorar la técnica y que no sustituye completamente la supervisión de un entrenador profesional.
+
+## 5. Autenticación y gestión de usuarios
+
+Implementar un sistema de autenticación que incluya:
+
+- Registro de usuarios.
+- Inicio de sesión.
+- Cierre de sesión.
+- Recuperación de contraseña.
+- Gestión del perfil.
+- Protección de rutas privadas.
+- Persistencia segura de la sesión.
+- Configuración de preferencias.
+
+Cada usuario deberá tener acceso únicamente a sus propias evaluaciones, métricas e historial.
+
+Diseñar las pantallas de autenticación siguiendo los colores y estilos actuales de APPGYM.
+
+## 6. Panel principal del usuario
+
+Desarrollar un dashboard que permita acceder rápidamente a las funcionalidades principales.
+
+Incluir:
+
+- Bienvenida al usuario.
+- Botón para iniciar una nueva evaluación.
+- Botón para analizar un video.
+- Ejercicios disponibles.
+- Últimas evaluaciones.
+- Número de sesiones realizadas.
+- Número de repeticiones evaluadas.
+- Resumen del desempeño.
+- Errores frecuentes.
+- Acceso al historial.
+- Gráficas de progreso.
+
+Mostrar únicamente métricas reales cuando existan datos disponibles. Para usuarios nuevos, utilizar estados vacíos con instrucciones para comenzar.
+
+## 7. Catálogo de ejercicios
+
+Desarrollar un catálogo dinámico de los ejercicios compatibles con los módulos de Python.
+
+Cada ejercicio deberá presentarse mediante una tarjeta que incluya:
+
+- Imagen representativa.
+- Nombre.
+- Grupo muscular principal.
+- Descripción breve.
+- Perspectivas compatibles.
+- Botón para consultar información.
+- Botón para analizar la técnica.
+
+Cada ejercicio tendrá una página individual con:
+
+- Descripción detallada.
+- Músculos involucrados.
+- Instrucciones para una ejecución correcta.
+- Errores frecuentes.
+- Recomendaciones de seguridad.
+- Videos demostrativos de profesionales.
+- Articulaciones relevantes para el análisis.
+- Perspectivas recomendadas.
+- Instrucciones de posicionamiento de la cámara.
+
+La estructura deberá permitir incorporar nuevos ejercicios mediante configuraciones reutilizables, evitando crear código independiente para cada ejercicio.
+
+No fijar definitivamente la lista de ejercicios hasta revisar cuáles están disponibles en el proyecto actual.
+
+## 8. Visualización de ejercicios desde tres perspectivas
+
+Implementar un reproductor de videos demostrativos que permita visualizar la ejecución correcta de cada ejercicio desde:
+
+- Vista frontal.
+- Vista lateral.
+- Vista diagonal.
+
+Permitir al usuario:
+
+- Cambiar entre perspectivas.
+- Reproducir y pausar.
+- Reiniciar la reproducción.
+- Visualizar en pantalla completa.
+- Cambiar la velocidad de reproducción.
+- Revisar las instrucciones mientras observa el ejercicio.
+
+Si los videos fueron grabados de manera sincronizada, permitir conservar el instante de reproducción al cambiar de perspectiva.
+
+Dejar preparada la visualización opcional del esqueleto corporal, puntos anatómicos y ángulos articulares sobre los videos de referencia.
+
+Utilizar los videos reales disponibles en el proyecto. Si todavía no existen, preparar la estructura para incorporarlos posteriormente.
+
+## 9. Selección de modalidad de evaluación
+
+Cuando el usuario seleccione la opción de analizar un ejercicio, presentar dos modalidades:
+
+- Evaluación en tiempo real mediante cámara.
+- Evaluación mediante carga de un video previamente grabado.
+
+Antes de comenzar, permitir seleccionar:
+
+- Ejercicio.
+- Perspectiva de captura.
+- Modalidad de evaluación.
+- Activación o desactivación de la voz.
+- Cantidad objetivo de repeticiones, de manera opcional.
+
+Mostrar instrucciones visuales para posicionar correctamente el dispositivo y al usuario.
+
+## 10. Evaluación en tiempo real mediante cámara
+
+Implementar una interfaz de entrenamiento conectada al backend de Python.
+
+Permitir:
+
+- Acceder a la cámara desde el navegador.
+- Utilizar la cámara frontal del dispositivo móvil.
+- Utilizar la cámara trasera del dispositivo móvil.
+- Cambiar entre cámaras disponibles.
+- Seleccionar cámaras externas en computadoras.
+- Visualizar la imagen en tiempo real.
+- Iniciar, pausar, reiniciar y finalizar la evaluación.
+- Visualizar los puntos anatómicos.
+- Visualizar el esqueleto corporal.
+- Mostrar los ángulos articulares relevantes.
+- Contabilizar automáticamente las repeticiones.
+- Identificar las fases del ejercicio.
+- Mostrar advertencias y correcciones.
+- Recibir retroalimentación por voz.
+- Visualizar el tiempo de entrenamiento.
+- Consultar el estado de conexión con el servidor.
+
+La imagen de la cámara deberá ocupar la mayor parte de la interfaz para facilitar su visualización durante el ejercicio.
+
+Organizar las métricas, repeticiones y controles de manera que puedan consultarse fácilmente mientras el usuario entrena.
+
+En dispositivos móviles, considerar controles grandes, textos legibles y una interfaz que no interfiera con la visualización del cuerpo.
+
+Gestionar correctamente los permisos de cámara, los errores de acceso, el cambio de dispositivo y la liberación de los recursos al finalizar la sesión.
+
+## 11. Validación de las condiciones de evaluación
+
+Implementar una etapa de preparación antes de comenzar el análisis.
+
+El sistema deberá verificar, cuando los módulos disponibles lo permitan:
+
+- Presencia de una persona.
+- Visibilidad de las articulaciones necesarias.
+- Posición del usuario.
+- Encuadre del cuerpo.
+- Distancia adecuada respecto a la cámara.
+- Perspectiva de captura.
+- Condiciones de visibilidad.
+- Confianza de la estimación de postura.
+- Disponibilidad del servidor de procesamiento.
+
+Durante el entrenamiento, continuar verificando estas condiciones.
+
+Si no existen condiciones adecuadas para evaluar el movimiento, mostrar una advertencia y suspender las correcciones afectadas hasta recuperar información confiable.
+
+No interpretar una articulación que no pudo detectarse como un error biomecánico del usuario.
+
+## 12. Reconocimiento del ejercicio y perspectiva
+
+Preparar un módulo que permita identificar si el usuario está realizando el ejercicio seleccionado y si la perspectiva de captura corresponde a la esperada.
+
+El sistema deberá poder advertir situaciones como:
+
+- El usuario seleccionó un ejercicio, pero está realizando otro.
+- El usuario seleccionó una vista lateral, pero se encuentra de frente.
+- El movimiento realizado no corresponde a un ejercicio reconocido.
+- El usuario cambió de perspectiva durante la evaluación.
+- No existe suficiente información para determinar el ejercicio.
+
+Utilizar mensajes visuales y auditivos para comunicar estas situaciones.
+
+Mantener este módulo independiente del evaluador biomecánico y preparado para integrar los clasificadores que se desarrollarán utilizando el dataset.
+
+No entrenar clasificadores con datos ficticios ni implementar detecciones simuladas como funcionalidades definitivas.
+
+## 13. Evaluación mediante carga de videos
+
+Implementar una sección donde el usuario pueda cargar videos previamente grabados.
+
+Incluir:
+
+- Selección de archivos.
+- Carga mediante arrastrar y soltar.
+- Vista previa del video original.
+- Selección del ejercicio.
+- Selección de la perspectiva.
+- Validación del formato, tamaño y duración.
+- Envío del archivo al backend.
+- Indicador de progreso del procesamiento.
+- Gestión de errores.
+- Reproducción del video analizado.
+- Visualización del esqueleto corporal.
+- Visualización de los ángulos articulares.
+- Identificación de repeticiones.
+- Identificación de errores detectados.
+- Consulta de resultados individuales por repetición.
+
+Permitir desplazarse por la línea temporal del video y revisar los momentos donde se detectaron posibles errores de ejecución.
+
+Considerar una opción para comparar el video original con el video procesado.
+
+Reutilizar los mismos algoritmos de análisis biomecánico empleados en la modalidad en tiempo real.
+
+## 14. Integración con los módulos de Python
+
+Integrar progresivamente los módulos existentes relacionados con:
+
+- Procesamiento de imágenes y videos.
+- MediaPipe Pose.
+- Extracción de landmarks.
+- Visibilidad de puntos anatómicos.
+- Suavizado temporal.
+- Cálculo de ángulos articulares.
+- Estimación de profundidad monocular.
+- Profundidad relativa entre articulaciones.
+- Reconstrucción de coordenadas espaciales estimadas.
+- Extracción de características biomecánicas.
+- Segmentación de repeticiones.
+- Identificación de fases del movimiento.
+- Comparación con movimientos de referencia.
+- Clasificación de ejercicios.
+- Clasificación de perspectivas.
+- Evaluación de la técnica.
+- Comparación temporal mediante DTW u otros métodos seleccionados.
+
+Identificar cuáles de estos módulos ya están implementados, cuáles necesitan modificaciones y cuáles todavía se encuentran pendientes.
+
+El frontend deberá estar preparado para recibir y visualizar los resultados reales de estos algoritmos.
+
+No modificar innecesariamente los modelos ni los métodos de procesamiento que actualmente se están evaluando para la tesis.
+
+## 15. Comunicación y rendimiento
+
+Diseñar una comunicación eficiente entre el navegador y el backend de Python.
+
+Evaluar el uso de:
+
+- API REST para operaciones convencionales.
+- WebSockets para comunicación en tiempo real.
+- WebRTC si resulta conveniente para la transmisión de video.
+- Procesamiento por lotes para videos cargados.
+
+Seleccionar las tecnologías considerando la arquitectura existente y las necesidades reales del sistema.
+
+Evitar cargar nuevamente los modelos de inteligencia artificial por cada frame.
+
+Considerar:
+
+- Reutilización de modelos en memoria.
+- Aceleración mediante GPU.
+- Reducción configurable de la resolución.
+- Frecuencia de procesamiento configurable.
+- Inferencia de profundidad cada determinada cantidad de frames.
+- Descarte de frames atrasados.
+- Control de concurrencia.
+- Separación entre FPS de visualización y FPS de procesamiento.
+- Reconexión automática cuando corresponda.
+- Medición de latencia.
+
+Priorizar una retroalimentación oportuna y evitar acumulaciones de frames que produzcan correcciones sobre movimientos que el usuario ya terminó.
+
+## 16. Retroalimentación visual y por voz
+
+Implementar un módulo centralizado de retroalimentación.
+
+La retroalimentación visual deberá utilizar:
+
+- Mensajes en pantalla.
+- Indicadores de estado.
+- Resaltado de articulaciones.
+- Ángulos articulares.
+- Advertencias.
+- Información sobre las repeticiones.
+
+La retroalimentación auditiva deberá comunicar:
+
+- Instrucciones iniciales.
+- Correcciones sobre el movimiento.
+- Advertencias sobre la posición.
+- Perspectiva incorrecta.
+- Ejercicio diferente al seleccionado.
+- Problemas de visibilidad.
+- Confirmaciones de repeticiones.
+- Finalización del entrenamiento.
+
+Implementar:
+
+- Prioridades de mensajes.
+- Control de mensajes repetidos.
+- Intervalos mínimos entre correcciones.
+- Prevención de mensajes contradictorios.
+- Activación y desactivación de la voz.
+- Control de volumen cuando sea posible.
+- Cancelación de mensajes obsoletos.
+
+Revisar las herramientas de síntesis de voz disponibles en el proyecto antes de incorporar nuevas dependencias.
+
+## 17. Resumen final de la evaluación
+
+Al finalizar una evaluación en tiempo real o mediante un video, generar una página de resultados.
+
+Incluir:
+
+- Ejercicio realizado.
+- Fecha de evaluación.
+- Perspectiva utilizada.
+- Modalidad de evaluación.
+- Duración.
+- Número total de repeticiones.
+- Repeticiones correctas.
+- Repeticiones con errores detectados.
+- Repeticiones que no pudieron evaluarse.
+- Errores más frecuentes.
+- Ángulos articulares mínimos y máximos.
+- Rango de movimiento.
+- Métricas de profundidad estimada.
+- Comparación con movimientos de referencia.
+- Recomendaciones de mejora.
+
+Incorporar gráficas interactivas que permitan visualizar:
+
+- Comportamiento angular durante las repeticiones.
+- Variaciones de profundidad.
+- Duración de las repeticiones.
+- Comparación entre la ejecución del usuario y la referencia profesional.
+- Diferencias entre repeticiones.
+- Distribución de resultados.
+
+Permitir consultar individualmente cada repetición.
+
+No generar porcentajes de precisión, puntuaciones generales ni clasificaciones que no estén respaldadas por algoritmos previamente validados.
+
+## 18. Base de datos y almacenamiento de métricas
+
+Implementar un sistema de almacenamiento que permita conservar los resultados de cada evaluación.
+
+Organizar la información en diferentes niveles.
+
+### Datos del usuario
+
+- Identificador.
+- Nombre.
+- Correo electrónico.
+- Contraseña almacenada de forma segura.
+- Fecha de registro.
+- Preferencias.
+
+### Datos de la sesión
+
+- Identificador de la sesión.
+- Identificador del usuario.
+- Ejercicio.
+- Fecha y hora.
+- Perspectiva.
+- Modalidad.
+- Duración.
+- Número de repeticiones.
+- Resultados generales.
+- Errores detectados.
+- Configuración y versión de los algoritmos utilizados.
+
+### Datos por repetición
+
+- Número de repetición.
+- Instante de inicio y finalización.
+- Duración.
+- Fases del movimiento.
+- Ángulos mínimos, máximos y promedio.
+- Rango de movimiento.
+- Características de profundidad.
+- Distancias normalizadas.
+- Comparación con la referencia.
+- Resultado del clasificador.
+- Errores identificados.
+- Calidad de los datos.
+
+### Datos técnicos por frame
+
+- Identificador del frame.
+- Timestamp.
+- Coordenadas de los landmarks.
+- Visibilidad de los puntos anatómicos.
+- Ángulos articulares.
+- Profundidad estimada.
+- Profundidad relativa.
+- Distancias entre articulaciones.
+- Estado de detección.
+- Tiempo de procesamiento.
+
+Evaluar qué información debe almacenarse en la base de datos y qué información resulta más conveniente almacenar en archivos CSV, JSON o Parquet.
+
+Evitar sobrecargar la base de datos con información técnica innecesaria para el funcionamiento cotidiano de la plataforma.
+
+Preparar mecanismos de exportación para facilitar la investigación.
+
+## 19. Historial y progreso del usuario
+
+Desarrollar una sección donde el usuario pueda consultar sus evaluaciones anteriores.
+
+Incluir:
+
+- Historial de sesiones.
+- Filtros por ejercicio, perspectiva y fecha.
+- Resultados individuales.
+- Comparación entre sesiones.
+- Evolución de los ángulos articulares.
+- Evolución del rango de movimiento.
+- Evolución de repeticiones evaluadas correctamente.
+- Errores recurrentes.
+- Recomendaciones.
+- Exportación de resultados.
+
+Mantener el diseño visual de APPGYM, utilizando tarjetas, gráficas y tablas sencillas.
+
+Comparar únicamente métricas compatibles entre sesiones, considerando el ejercicio, la perspectiva y las versiones de los algoritmos.
+
+## 20. Panel técnico de experimentación
+
+Crear una sección independiente de acceso restringido destinada a las pruebas y experimentos de la tesis.
+
+Este panel no deberá interferir con la experiencia de los usuarios convencionales.
+
+Incluir herramientas para:
+
+- Visualizar landmarks.
+- Visualizar ángulos articulares.
+- Visualizar mapas de profundidad.
+- Visualizar coordenadas espaciales estimadas.
+- Analizar profundidad relativa.
+- Consultar curvas temporales.
+- Comparar movimientos de referencia.
+- Visualizar resultados de DTW u otros métodos.
+- Analizar repeticiones individualmente.
+- Revisar problemas de oclusión.
+- Visualizar niveles de confianza.
+- Comparar modelos de profundidad.
+- Modificar parámetros experimentales.
+- Medir FPS.
+- Medir latencia.
+- Medir tiempos de inferencia.
+- Exportar datos técnicos.
+
+Permitir diferenciar claramente los resultados experimentales de los resultados que se presentan al usuario final.
+
+## 21. Arquitectura del sistema
+
+Mantener una arquitectura modular que separe:
+
+- Interfaz de usuario.
+- Gestión de usuarios.
+- Comunicación con el servidor.
+- Captura de video.
+- Procesamiento de video.
+- Estimación de postura.
+- Estimación de profundidad.
+- Análisis biomecánico.
+- Reconocimiento de ejercicios.
+- Reconocimiento de perspectivas.
+- Segmentación de repeticiones.
+- Evaluación de la técnica.
+- Retroalimentación.
+- Persistencia de datos.
+- Visualización de resultados.
+- Experimentación y validación.
+
+Preparar la arquitectura para incorporar nuevos modelos, ejercicios, clasificadores y métodos de evaluación sin modificar completamente el frontend.
+
+## 22. Seguridad y privacidad
+
+Implementar medidas básicas de seguridad y protección de datos.
+
+Considerar:
+
+- Almacenamiento seguro de contraseñas.
+- Validación y sanitización de entradas.
+- Protección de endpoints.
+- Control de acceso a resultados.
+- Validación de archivos cargados.
+- Límites de tamaño y duración de videos.
+- Comunicación segura mediante HTTPS.
+- Consentimiento para procesar datos corporales.
+- Consentimiento independiente para utilizar datos en investigación.
+- Eliminación de videos y evaluaciones.
+- Anonimización de los datos experimentales.
+
+No almacenar videos originales permanentemente sin el consentimiento del usuario.
+
+## 23. Plan de implementación por etapas
+
+### Etapa 1. Revisión y planificación
+
+- Analizar el código existente.
+- Identificar funcionalidades disponibles.
+- Revisar el diseño actual de APPGYM.
+- Definir la arquitectura.
+- Identificar dependencias y funcionalidades pendientes.
+- Documentar los contratos de comunicación entre frontend y backend.
+
+### Etapa 2. Actualización de la interfaz
+
+- Mantener la identidad visual.
+- Centralizar los estilos.
+- Mejorar la navegación.
+- Desarrollar la estructura responsive.
+- Reutilizar los componentes existentes.
+- Implementar las páginas principales.
+
+### Etapa 3. Autenticación y base de datos
+
+- Implementar registro e inicio de sesión.
+- Crear perfiles de usuario.
+- Proteger rutas.
+- Definir el esquema de almacenamiento.
+- Implementar el dashboard.
+
+### Etapa 4. Catálogo de ejercicios
+
+- Crear tarjetas de ejercicios.
+- Implementar páginas individuales.
+- Incorporar información de los ejercicios.
+- Implementar el reproductor de tres perspectivas.
+
+### Etapa 5. Integración con Python
+
+- Revisar los módulos actuales.
+- Definir endpoints.
+- Implementar la comunicación.
+- Integrar los resultados de los algoritmos existentes.
+- Verificar la estructura de datos.
+
+### Etapa 6. Análisis de videos
+
+- Implementar carga de archivos.
+- Integrar procesamiento.
+- Visualizar resultados.
+- Revisar métricas.
+- Comprobar la integración biomecánica.
+
+### Etapa 7. Análisis en tiempo real
+
+- Integrar las cámaras.
+- Permitir seleccionar cámara frontal, trasera o externa.
+- Implementar la transmisión de frames.
+- Visualizar resultados.
+- Gestionar estados y errores.
+- Optimizar la latencia.
+
+### Etapa 8. Validaciones y retroalimentación
+
+- Integrar el reconocimiento del ejercicio.
+- Integrar el reconocimiento de perspectiva.
+- Implementar el control de calidad de las detecciones.
+- Incorporar retroalimentación visual.
+- Incorporar retroalimentación por voz.
+
+### Etapa 9. Resultados e historial
+
+- Implementar el resumen final.
+- Guardar las métricas.
+- Desarrollar gráficas.
+- Implementar el historial.
+- Incorporar el seguimiento del progreso.
+
+### Etapa 10. Experimentación y optimización
+
+- Desarrollar el panel técnico.
+- Integrar métricas experimentales.
+- Evaluar el rendimiento.
+- Analizar problemas de latencia.
+- Realizar pruebas en diferentes dispositivos.
+- Optimizar los recursos computacionales.
+
+### Etapa 11. Pruebas y documentación
+
+- Realizar pruebas unitarias.
+- Realizar pruebas de integración.
+- Realizar pruebas funcionales.
+- Realizar pruebas de rendimiento.
+- Revisar la experiencia de usuario.
+- Documentar la arquitectura.
+- Documentar los endpoints.
+- Generar un README con todos los comandos necesarios para instalar, configurar, ejecutar y probar la plataforma.
+
+## 24. Instrucciones finales para el desarrollo
+
+Por el momento, no quiero que implementes todas las funcionalidades de manera simultánea.
+
+Primero realiza una revisión completa del proyecto y genera una propuesta de desarrollo en formato Markdown que incluya:
+
+- Estado actual del proyecto.
+- Funcionalidades implementadas.
+- Funcionalidades pendientes.
+- Arquitectura propuesta.
+- Estructura de carpetas.
+- Tecnologías recomendadas.
+- Diseño de la base de datos.
+- Endpoints necesarios.
+- Estrategia de comunicación con Python.
+- Componentes visuales reutilizables.
+- Plan de desarrollo por etapas.
+- Dependencias entre funcionalidades.
+- Riesgos técnicos.
+- Lista de tareas con casillas de verificación.
+- Criterios de aceptación de cada etapa.
+
+Guardar el documento como PLAN_DESARROLLO_APPGYM.md.
+
+Tener presente que los algoritmos de profundidad, análisis biomecánico, movimientos de referencia y clasificadores todavía pueden encontrarse en desarrollo y validación.
+
+La plataforma deberá estar preparada para incorporar progresivamente estos módulos sin depender de que todos estén finalizados.
+
+Priorizar el funcionamiento real sobre la apariencia de funcionalidades simuladas.
+
+Mantener el diseño y la identidad visual actual de APPGYM. No crear una plataforma completamente diferente ni sustituir innecesariamente los componentes existentes.
+
+El objetivo final es obtener una plataforma web funcional, profesional, modular y optimizada, que permita tanto la evaluación de ejercicios de gimnasio para el usuario final como la experimentación y validación de los algoritmos utilizados en la tesis.

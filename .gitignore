@@ -1,0 +1,21 @@
+# Dependencias y compilados
+node_modules/
+Frontend/dist/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Datos locales del backend: base de datos, clave de sesión, caché de voz, videos subidos
+Backend/storage/
+
+# Credenciales (Cartesia, etc.)
+.env
+.env.*
+!.env.example
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+*.log
