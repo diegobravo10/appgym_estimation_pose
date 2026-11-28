@@ -1,0 +1,90 @@
+import math
+
+from app.analysis import serialize
+from app.analysis.store import save_evaluation
+
+
+def test_health_reports_engine_state(client):
+    body = client.get("/api/v1/health").json()
+    assert body["status"] == "ok" and body["engine"]["state"] == "idle"
+
+
+def test_register_requires_consent_and_long_password(client):
+    base = {"name": "A", "email": "x@example.com", "password": "contrasena-larga"}
+    assert client.post("/api/v1/auth/register", json=base).status_code == 400
+    short = {**base, "password": "corta", "consents": {"body_data": True}}
+    assert client.post("/api/v1/auth/register", json=short).status_code == 422
+
+
+def test_session_cookie_flow(client, user):
+    assert user["name"] == "Ana Pérez"
+    assert client.get("/api/v1/me").json()["email"] == user["email"]
+    assert client.post("/api/v1/auth/logout").status_code == 204
+    assert client.get("/api/v1/me").status_code == 401
+    bad = client.post("/api/v1/auth/login", json={"email": user["email"], "password": "otra-cosa-xx"})
+    assert bad.status_code == 401
+    ok = client.post("/api/v1/auth/login", json={"email": user["email"].upper(), "password": "contrasena-larga"})
+    assert ok.status_code == 200 and client.get("/api/v1/me").status_code == 200
+
+
+def test_duplicate_email(client, user):
+    r = client.post("/api/v1/auth/register", json={"name": "B", "email": user["email"], "password": "contrasena-larga",
+                                                   "consents": {"body_data": True}})
+    assert r.status_code == 409
+
+
+def test_evaluations_are_private_and_deletable(client, user):
+    summary = {"duration_s": 12.5, "repetitions": 2, "correct": 1, "detected_view": None, "camera_setup": None,
+               "setup_warnings": [], "view_warning": None,
+               "results": [{"number": 1, "verdict": "ok", "messages": []},
+                           {"number": 2, "verdict": "review", "messages": [{"rule_id": "r", "message": "m"}]}]}
+    evaluation_id = save_evaluation(user["id"], "sentadilla", "side", "live", summary)
+    items = client.get("/api/v1/evaluations").json()
+    assert [i["id"] for i in items] == [evaluation_id] and items[0]["exercise"] == "sentadilla"
+    assert client.get("/api/v1/evaluations?exercise=flexiones").json() == []
+    stats = client.get("/api/v1/evaluations/stats").json()
+    assert stats["repetitions"] == 2 and stats["by_exercise"]["sentadilla"]["correct"] == 1
+    detail = client.get(f"/api/v1/evaluations/{evaluation_id}").json()
+    assert len(detail["results"]) == 2
+    # Otra cuenta no la ve.
+    client.post("/api/v1/auth/logout")
+    client.post("/api/v1/auth/register", json={"name": "C", "email": "otro@example.com", "password": "contrasena-larga",
+                                               "consents": {"body_data": True}})
+    assert client.get(f"/api/v1/evaluations/{evaluation_id}").status_code == 404
+    client.post("/api/v1/auth/login", json={"email": user["email"], "password": "contrasena-larga"})
+    assert client.delete(f"/api/v1/evaluations/{evaluation_id}").status_code == 204
+    assert client.get("/api/v1/evaluations").json() == []
+
+
+def test_upload_validation(client, user):
+    files = {"file": ("notas.txt", b"hola", "text/plain")}
+    r = client.post("/api/v1/uploads", data={"exercise": "sentadilla", "view": "side"}, files=files)
+    assert r.status_code == 415
+    files = {"file": ("video.mp4", b"no es un video", "video/mp4")}
+    r = client.post("/api/v1/uploads", data={"exercise": "sentadilla", "view": "side"}, files=files)
+    assert r.status_code == 422
+    r = client.post("/api/v1/uploads", data={"exercise": "curl", "view": "side"}, files=files)
+    assert r.status_code == 400
+
+
+def test_delete_account(client, user):
+    assert client.delete("/api/v1/me").status_code == 204
+    assert client.post("/api/v1/auth/login", json={"email": user["email"], "password": "contrasena-larga"}).status_code == 401
+
+
+def test_live_requires_session(client):
+    with client.websocket_connect("/ws/live") as ws:
+        assert ws.receive_json()["type"] == "error"
+
+
+def test_serialize_accents_and_nan():
+    assert serialize.es("Camara muy alta: bajala") == "Cámara muy alta: bájala"
+    assert serialize.es("La camara parece vista side, no front") == "La cámara parece vista lateral, no frontal"
+    assert serialize.clean({"a": math.nan, "_x": 1, "b": [1.0, math.inf]}) == {"a": None, "b": [1.0, None]}
+
+
+def test_tts_requires_session_and_validates(client, user):
+    assert client.post("/api/v1/tts", json={"text": "hola"}).status_code == 503
+    assert client.post("/api/v1/tts", json={"text": ""}).status_code == 422
+    client.post("/api/v1/auth/logout")
+    assert client.post("/api/v1/tts", json={"text": "hola"}).status_code == 401
