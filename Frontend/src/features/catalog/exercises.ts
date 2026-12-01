@@ -3,7 +3,7 @@
  *
  * Fuente de verdad mientras no exista GET /api/v1/exercises (Etapa 4 del plan):
  *  - Ejercicios: gym3d.domain.Exercise (4 ejercicios del dataset multivista).
- *  - Reglas por vista: artifacts/feedback/reglas_v2/rules.json (24 reglas validadas).
+ *  - Reglas por vista: artifacts/feedback/reglas_v3/rules.json (28 reglas validadas con el dataset v3).
  *  - Videos: informativos en Frontend/video/, convertidos con scripts/prepare-reference-videos.sh.
  *
  * Para agregar un ejercicio: añadir una entrada aquí y sus tres videos. No se necesita
@@ -30,7 +30,15 @@ const DIAGONAL_SETUP =
 const FLOOR_SIDE_SETUP =
   'Coloca la cámara a tu costado, a unos 50–100 cm del suelo y a unos 2–2,5 m, para ver el cuerpo completo de la cabeza a los pies.';
 
-// Reglas de rango de movimiento (reglas_v2): no dependen de la altura de la cámara.
+const squatDepth = {
+  ruleId: 'squat_profundidad',
+  message: 'Baja más la cadera, hasta que los muslos queden al menos paralelos al piso.',
+};
+const squatHipRange = {
+  ruleId: 'squat_rango_cadera',
+  message: 'Baja más: lleva la cadera hacia atrás y abajo.',
+};
+// Reglas de rango de movimiento: no dependen de la altura de la cámara.
 const squatKneeRange = {
   ruleId: 'squat_rango_rodilla',
   message: 'Baja más: dobla más las rodillas en cada repetición.',
@@ -107,13 +115,12 @@ export const exercises: ExerciseConfig[] = [
         'sentadilla',
         'front',
         [
+          squatDepth,
           squatHip,
           { ruleId: 'squat_flexion_rodilla', message: 'Dobla más las rodillas al bajar.' },
           squatKneeRange,
-          {
-            ruleId: 'squat_rango_cadera',
-            message: 'Baja más: lleva la cadera hacia atrás y abajo.',
-          },
+          squatHipRange,
+          { ruleId: 'squat_tronco', message: 'Mantén el pecho más erguido.' },
         ],
         FRONT_SETUP,
       ),
@@ -121,12 +128,9 @@ export const exercises: ExerciseConfig[] = [
         'sentadilla',
         'side',
         [
-          {
-            ruleId: 'squat_profundidad',
-            message: 'Baja más la cadera, hasta que los muslos queden al menos paralelos al piso.',
-          },
+          squatDepth,
           squatHip,
-          squatDepthRange,
+          squatHipRange,
           {
             // Comprobación fija de gym3d.app.live (STANCE_RULE_ID), no de rules.json.
             ruleId: 'squat_pies_alineados',
@@ -135,7 +139,7 @@ export const exercises: ExerciseConfig[] = [
         ],
         SIDE_SETUP,
       ),
-      diagonal: view('sentadilla', 'diagonal', [squatHip, squatDepthRange], DIAGONAL_SETUP),
+      diagonal: view('sentadilla', 'diagonal', [squatDepth, squatHipRange, squatDepthRange], DIAGONAL_SETUP),
     },
   },
   {
@@ -242,7 +246,6 @@ export const exercises: ExerciseConfig[] = [
         'flexiones',
         'side',
         [
-          { ruleId: 'pushup_profundidad', message: 'Baja más el pecho, hasta acercarlo al piso.' },
           {
             ruleId: 'pushup_cadera_alta',
             message: 'Baja la cadera; mantén el cuerpo en línea recta.',
@@ -252,7 +255,15 @@ export const exercises: ExerciseConfig[] = [
         ],
         FLOOR_SIDE_SETUP,
       ),
-      diagonal: view('flexiones', 'diagonal', [], DIAGONAL_SETUP),
+      diagonal: view(
+        'flexiones',
+        'diagonal',
+        [
+          { ruleId: 'pushup_profundidad', message: 'Baja más el pecho, hasta acercarlo al piso.' },
+          { ruleId: 'pushup_cadera_alta', message: 'Baja la cadera; mantén el cuerpo en línea recta.' },
+        ],
+        DIAGONAL_SETUP,
+      ),
     },
   },
   {

@@ -48,7 +48,7 @@ class Settings:
 
     @property
     def rules_json(self) -> Path:
-        return self.artifacts / "feedback" / "reglas_v2" / "rules.json"
+        return self.artifacts / "feedback" / "reglas_v3" / "rules.json"
 
     @property
     def professional_json(self) -> Path:
