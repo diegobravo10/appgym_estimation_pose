@@ -20,25 +20,40 @@ function classify(error: unknown): CameraError {
   return 'unknown';
 }
 
-/** Cámara del dispositivo en un <video>; se libera al desmontar o al ocultar la pestaña. */
+// Algunos celulares tardan en liberar la cámara: si se pide de nuevo enseguida entregan un video
+// "mudo" (fotogramas negros) sin error. Se espera un poco tras soltarla y se verifica que lleguen imágenes.
+const RELEASE_DELAY_MS = 350;
+const FRAMES_TIMEOUT_MS = 3000;
+const sleep = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+/**
+ * Cámara del dispositivo en un <video>. Se apaga al ocultar la pestaña y se vuelve a encender
+ * al regresar; se libera al desmontar. Si la cámara no entrega imágenes, se reintenta una vez.
+ */
 export function useCamera() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const generation = useRef(0); // invalida un start() pendiente si se llamó a stop() mientras tanto
+  const releasedAt = useRef(0);
+  const resumeOnVisible = useRef<'user' | 'environment' | null>(null);
   const [facing, setFacing] = useState<'user' | 'environment'>('user');
   const [error, setError] = useState<CameraError | null>(null);
   const [active, setActive] = useState(false);
 
   const stop = useCallback(() => {
     generation.current += 1;
-    streamRef.current?.getTracks().forEach((track) => track.stop());
+    if (streamRef.current) releasedAt.current = performance.now();
+    streamRef.current?.getTracks().forEach((track) => {
+      track.onended = null;
+      track.stop();
+    });
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
     setActive(false);
   }, []);
 
-  const start = useCallback(
-    async (mode: 'user' | 'environment' = facing) => {
+  const open = useCallback(
+    async (mode: 'user' | 'environment', retry: boolean): Promise<boolean> => {
       stop();
       const mine = generation.current;
       setError(null);
@@ -46,6 +61,9 @@ export function useCamera() {
         setError('unsupported');
         return false;
       }
+      const wait = RELEASE_DELAY_MS - (performance.now() - releasedAt.current);
+      if (wait > 0) await sleep(wait);
+      if (mine !== generation.current) return false;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
           audio: false,
@@ -61,6 +79,12 @@ export function useCamera() {
           return false;
         }
         streamRef.current = stream;
+        const [track] = stream.getVideoTracks();
+        // El sistema puede cortar la cámara (otra app, llamada): se intenta recuperarla una vez.
+        if (track)
+          track.onended = () => {
+            if (mine === generation.current) void open(mode, false);
+          };
         const video = videoRef.current;
         if (video) {
           video.srcObject = stream;
@@ -68,23 +92,45 @@ export function useCamera() {
         }
         setFacing(mode);
         setActive(true);
+        if (retry && video) {
+          // Si no llegan imágenes (video negro), se suelta la cámara y se pide otra vez.
+          window.setTimeout(() => {
+            if (mine !== generation.current) return;
+            const live = track?.readyState === 'live' && !track.muted;
+            if (!live || !video.videoWidth || video.paused) void open(mode, false);
+          }, FRAMES_TIMEOUT_MS);
+        }
         return true;
       } catch (caught) {
         if (mine === generation.current) setError(classify(caught));
         return false;
       }
     },
-    [facing, stop],
+    [stop],
+  );
+
+  const start = useCallback(
+    (mode: 'user' | 'environment' = facing) => open(mode, true),
+    [facing, open],
   );
 
   useEffect(() => {
-    const onHidden = () => document.hidden && stop();
-    document.addEventListener('visibilitychange', onHidden);
-    return () => {
-      document.removeEventListener('visibilitychange', onHidden);
-      stop();
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (streamRef.current) resumeOnVisible.current = facing;
+        stop();
+      } else if (resumeOnVisible.current) {
+        const mode = resumeOnVisible.current;
+        resumeOnVisible.current = null;
+        void open(mode, true);
+      }
     };
-  }, [stop]);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [facing, open, stop]);
+
+  // Liberar la cámara solo al desmontar (no cuando cambian las dependencias de arriba).
+  useEffect(() => () => stop(), [stop]);
 
   return { videoRef, start, stop, active, error, facing };
 }
