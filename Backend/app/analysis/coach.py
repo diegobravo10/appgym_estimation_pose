@@ -22,11 +22,15 @@ PHASE_HALVES = {
     "standing_dumbbell_shoulder_press": ("la subida", "la bajada"),
 }
 
-# Formas cortas de decir cada regla validada (artifacts/feedback/reglas_v1/rules.json).
+# Formas cortas de decir cada regla validada (artifacts/feedback/reglas_v2/rules.json).
 RULE_CUES: dict[str, tuple[str, ...]] = {
     "squat_profundidad": ("Baja más la cadera.", "Más abajo, muslos paralelos al piso.", "Más profundidad en la bajada."),
     "squat_flexion_cadera": ("Lleva la cadera más atrás.", "Flexiona más la cadera.", "Cadera atrás y abajo."),
     "squat_flexion_rodilla": ("Dobla más las rodillas.", "Flexiona más las rodillas al bajar.", "Más rodilla en la bajada."),
+    "squat_rango_rodilla": ("Baja más, dobla más las rodillas.", "Más recorrido de rodillas.", "Baja un poco más."),
+    "squat_rango_cadera": ("Baja más, cadera atrás y abajo.", "Más recorrido de cadera.", "Lleva la cadera más abajo."),
+    "squat_rango_profundidad": ("La bajada se queda corta.", "Baja más la cadera.", "Más profundidad, baja más."),
+    "pushup_rango": ("Haz el recorrido completo.", "Baja más el pecho.", "Recorrido completo, abajo y arriba."),
     "squat_pies_alineados": ("Pies a la par, no adelantes uno.", "Alinea los pies, uno junto al otro.",
                              "Los dos pies a la misma altura."),
     "tricep_brazo_vertical": ("Brazos verticales, codos al techo.", "Sube los codos, apuntando al techo.",

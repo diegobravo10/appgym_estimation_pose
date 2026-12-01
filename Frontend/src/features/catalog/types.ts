@@ -16,7 +16,7 @@ export const VIEW_LABELS: Record<CameraView, string> = {
   diagonal: 'Diagonal',
 };
 
-/** Regla biomecánica validada (artifacts/feedback/reglas_v1/rules.json). */
+/** Regla biomecánica validada (artifacts/feedback/reglas_v2/rules.json). */
 export type ValidatedRule = {
   ruleId: string;
   message: string;
