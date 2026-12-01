@@ -19,3 +19,6 @@ Backend/storage/
 .idea/
 .DS_Store
 *.log
+
+# Originales de los videos informativos (se versionan las copias convertidas en public/videos/reference)
+Frontend/video/
