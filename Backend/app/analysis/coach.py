@@ -32,6 +32,8 @@ RULE_CUES: dict[str, tuple[str, ...]] = {
     "squat_tronco": ("Pecho más erguido.", "No inclines tanto el tronco.", "Mantén el pecho arriba."),
     "squat_rango_profundidad": ("La bajada se queda corta.", "Baja más la cadera.", "Más profundidad, baja más."),
     "pushup_rango": ("Haz el recorrido completo.", "Baja más el pecho.", "Recorrido completo, abajo y arriba."),
+    "squat_pies_juntos": ("Separa más los pies.", "Pies al ancho de los hombros.", "Abre un poco los pies."),
+    "squat_pies_abiertos": ("Junta un poco los pies.", "Pies al ancho de los hombros, no más.", "Cierra un poco los pies."),
     "squat_pies_alineados": ("Pies a la par, no adelantes uno.", "Alinea los pies, uno junto al otro.",
                              "Los dos pies a la misma altura."),
     "tricep_brazo_vertical": ("Brazos verticales, codos al techo.", "Sube los codos, apuntando al techo.",
@@ -65,7 +67,7 @@ EXERCISE_PARTS = {
     "push_up": ("los codos", "la cadera", "el pecho", "la línea del cuerpo"),
 }
 # Comprobaciones fijas de gym3d.app.live que no están en rules.json (p. ej. STANCE_RULE_ID).
-EXTRA_RULES = {"bodyweight_squat": ("squat_pies_alineados",)}
+EXTRA_RULES = {"bodyweight_squat": ("squat_pies_alineados", "squat_pies_juntos", "squat_pies_abiertos")}
 FALLBACK_CUES = ("Cuida {part} en {phase}.", "Controla {part} durante {phase}.", "Atento a {part} en {phase}.")
 FALLBACK_TEXT = "Cuida {part} durante {phase}."
 GENERIC = "Revisa la técnica."

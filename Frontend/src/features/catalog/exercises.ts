@@ -121,6 +121,12 @@ export const exercises: ExerciseConfig[] = [
           squatKneeRange,
           squatHipRange,
           { ruleId: 'squat_tronco', message: 'Mantén el pecho más erguido.' },
+          // Comprobación fija de gym3d.app.live (feet_width_check), no de rules.json.
+          { ruleId: 'squat_pies_juntos', message: 'Separa los pies al ancho de los hombros.' },
+          {
+            ruleId: 'squat_pies_abiertos',
+            message: 'Junta un poco los pies, al ancho de los hombros.',
+          },
         ],
         FRONT_SETUP,
       ),
