@@ -142,6 +142,12 @@ export const exercises: ExerciseConfig[] = [
             ruleId: 'squat_pies_alineados',
             message: 'Coloca los pies a la par, a la misma altura; no adelantes un pie.',
           },
+          // Ancho de pies con los landmarks 3D de MediaPipe (feet_width_check).
+          { ruleId: 'squat_pies_juntos', message: 'Separa los pies al ancho de los hombros.' },
+          {
+            ruleId: 'squat_pies_abiertos',
+            message: 'Junta un poco los pies, al ancho de los hombros.',
+          },
         ],
         SIDE_SETUP,
       ),
