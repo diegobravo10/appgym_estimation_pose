@@ -3,7 +3,7 @@
  *
  * Fuente de verdad mientras no exista GET /api/v1/exercises (Etapa 4 del plan):
  *  - Ejercicios: gym3d.domain.Exercise (4 ejercicios del dataset multivista).
- *  - Reglas por vista: artifacts/feedback/reglas_v3/rules.json (28 reglas validadas con el dataset v3).
+ *  - Reglas por vista: artifacts/feedback/reglas_v3/rules.json (29 reglas: 28 con el dataset v3 + 1 externa).
  *  - Videos: informativos en Frontend/video/, convertidos con scripts/prepare-reference-videos.sh.
  *
  * Para agregar un ejercicio: añadir una entrada aquí y sus tres videos. No se necesita
@@ -137,16 +137,12 @@ export const exercises: ExerciseConfig[] = [
           squatDepth,
           squatHip,
           squatHipRange,
+          // Validada con un dataset externo (Zenodo 17558630), no con el propio.
+          { ruleId: 'squat_tronco', message: 'Mantén el pecho más erguido.' },
           {
             // Comprobación fija de gym3d.app.live (STANCE_RULE_ID), no de rules.json.
             ruleId: 'squat_pies_alineados',
             message: 'Coloca los pies a la par, a la misma altura; no adelantes un pie.',
-          },
-          // Ancho de pies con los landmarks 3D de MediaPipe (feet_width_check).
-          { ruleId: 'squat_pies_juntos', message: 'Separa los pies al ancho de los hombros.' },
-          {
-            ruleId: 'squat_pies_abiertos',
-            message: 'Junta un poco los pies, al ancho de los hombros.',
           },
         ],
         SIDE_SETUP,

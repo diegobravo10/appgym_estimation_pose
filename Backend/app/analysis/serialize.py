@@ -62,7 +62,7 @@ def repetition(result: dict) -> dict:
             "peak_phase_pct": trainer["peak_phase_pct"], "pct_out_of_band": trainer["pct_out_of_band"]},
         # Solo para "datos técnicos": la decisión combina clasificador y reglas.
         "technical": {"p_bad": result.get("p_bad"), "p_classifier": result.get("p_classifier"),
-                      "p_shape": result.get("p_shape")},
+                      "p_shape": result.get("p_shape"), "measures": result.get("measures") or {}},
     })
 
 
