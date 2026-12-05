@@ -3,7 +3,8 @@
  *
  * Fuente de verdad mientras no exista GET /api/v1/exercises (Etapa 4 del plan):
  *  - Ejercicios: gym3d.domain.Exercise (4 ejercicios del dataset multivista).
- *  - Reglas por vista: artifacts/feedback/reglas_v3/rules.json (29 reglas: 28 con el dataset v3 + 1 externa).
+ *  - Reglas por vista: artifacts/feedback/reglas_v3/rules.json (32 reglas: 28 con el dataset v3, 1 externa y 3
+ *    validadas contra el error confirmado por el autor, 2026-12-05).
  *  - Videos: informativos en Frontend/video/, convertidos con scripts/prepare-reference-videos.sh.
  *
  * Para agregar un ejercicio: añadir una entrada aquí y sus tres videos. No se necesita
@@ -249,7 +250,13 @@ export const exercises: ExerciseConfig[] = [
     recommendedView: 'side',
     synchronized: false,
     views: {
-      front: view('flexiones', 'front', [], FRONT_SETUP),
+      // Poca bajada: validada contra el error confirmado por el autor (48 % de esas reps vs 11 % de las buenas).
+      front: view(
+        'flexiones',
+        'front',
+        [{ ruleId: 'pushup_profundidad', message: 'Baja más el pecho, hasta acercarlo al piso.' }],
+        FRONT_SETUP,
+      ),
       side: view(
         'flexiones',
         'side',
@@ -260,6 +267,7 @@ export const exercises: ExerciseConfig[] = [
           },
           { ruleId: 'pushup_codos_abiertos', message: 'Acerca más los codos al cuerpo.' },
           { ruleId: 'pushup_rango', message: 'Haz el recorrido completo: baja más el pecho.' },
+          { ruleId: 'pushup_profundidad', message: 'Baja más el pecho, hasta acercarlo al piso.' },
         ],
         FLOOR_SIDE_SETUP,
       ),
@@ -269,6 +277,7 @@ export const exercises: ExerciseConfig[] = [
         [
           { ruleId: 'pushup_profundidad', message: 'Baja más el pecho, hasta acercarlo al piso.' },
           { ruleId: 'pushup_cadera_alta', message: 'Baja la cadera; mantén el cuerpo en línea recta.' },
+          { ruleId: 'pushup_codos_abiertos', message: 'Acerca más los codos al cuerpo.' },
         ],
         DIAGONAL_SETUP,
       ),
