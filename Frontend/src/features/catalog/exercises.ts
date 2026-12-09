@@ -310,11 +310,12 @@ export const exercises: ExerciseConfig[] = [
       {
         title: 'Bajada',
         description:
-          'Baja de forma controlada hasta la altura de los hombros, manteniendo la mancuerna sobre el codo.',
+          'Baja de forma controlada hasta la altura de los hombros, manteniendo la mancuerna sobre el codo y los codos un poco hacia adelante (unos 45°), no abiertos en cruz.',
       },
     ],
     safety: [
       'No arquees la espalda baja para subir el peso.',
+      'Cuidado al bajar: no abras los codos en línea con los hombros (brazos en cruz); llévalos unos 45° hacia adelante.',
       'Mantén las rodillas ligeramente flexionadas y el abdomen activo.',
       'Reduce la carga si no puedes extender por completo los brazos.',
     ],
