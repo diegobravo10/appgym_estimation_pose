@@ -44,7 +44,7 @@ class Settings:
 
     @property
     def models_dir(self) -> Path:
-        return self.artifacts / "models" / "produccion_20a61d9e635d2f87"
+        return self.artifacts / "models" / "produccion_v5"
 
     @property
     def rules_json(self) -> Path:

@@ -109,7 +109,8 @@ export const exercises: ExerciseConfig[] = [
       'Trabaja en un rango que puedas controlar sin perder la postura del tronco.',
     ],
     joints: ['Hombros', 'Caderas', 'Rodillas', 'Tobillos'],
-    recommendedView: 'side',
+    // Vista con mayor exactitud con personas no vistas (dataset v5, 40 personas): frontal 0.79, lateral 0.61.
+    recommendedView: 'front',
     synchronized: false,
     views: {
       front: view(
@@ -247,7 +248,8 @@ export const exercises: ExerciseConfig[] = [
       'Detente si sientes molestias en hombros o muñecas.',
     ],
     joints: ['Hombros', 'Codos', 'Muñecas', 'Caderas', 'Tobillos'],
-    recommendedView: 'side',
+    // Dataset v5 (40 personas, personas no vistas): diagonal 0.79, lateral 0.73, frontal 0.73.
+    recommendedView: 'diagonal',
     synchronized: false,
     views: {
       // Poca bajada: validada contra el error confirmado por el autor (48 % de esas reps vs 11 % de las buenas).
