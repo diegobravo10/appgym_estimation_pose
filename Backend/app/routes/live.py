@@ -130,7 +130,7 @@ async def live(websocket: WebSocket) -> None:
                     await websocket.send_json({"type": "state", "seq": seq, "skipped": True})
                     continue
                 for result in finished:
-                    if result.get("verdict") in ("correcta", "incorrecta"):
+                    if result.get("verdict") in ("correcta", "incorrecta", "sin_veredicto"):
                         runner.coach.feedback(result)
                         await websocket.send_json({"type": "rep", **serialize.repetition(result)})
                 await websocket.send_json(serialize.state(runner.session, seq))

@@ -88,3 +88,19 @@ def test_tts_requires_session_and_validates(client, user):
     assert client.post("/api/v1/tts", json={"text": ""}).status_code == 422
     client.post("/api/v1/auth/logout")
     assert client.post("/api/v1/tts", json={"text": "hola"}).status_code == 401
+
+
+def test_serialize_uncertain_verdict_and_count():
+    base = {"number": 1, "start_s": 0.0, "end_s": 1.0, "duration_s": 1.0, "messages": [], "p_bad": 0.5}
+    assert serialize.repetition({**base, "verdict": "sin_veredicto"})["verdict"] == "uncertain"
+    assert serialize.repetition({**base, "verdict": "correcta"})["verdict"] == "ok"
+    assert serialize.repetition({**base, "verdict": "incorrecta"})["verdict"] == "review"
+
+
+def test_uncertain_saved_in_list_and_stats(client, user):
+    summary = {"duration_s": 5.0, "repetitions": 3, "correct": 1, "uncertain": 1, "results": [],
+               "camera_setup": None, "setup_warnings": [], "view_warning": None, "detected_view": None}
+    save_evaluation(user["id"], "flexiones", "front", "live", summary)
+    items = client.get("/api/v1/evaluations").json()
+    assert items[0]["uncertain"] == 1
+    assert client.get("/api/v1/evaluations/stats").json()["uncertain"] == 1

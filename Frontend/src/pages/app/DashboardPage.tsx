@@ -23,7 +23,7 @@ export default function DashboardPage() {
   const stats = useApi<Stats>('/evaluations/stats');
   const recent = useApi<EvaluationItem[]>('/evaluations?limit=5');
   const s = stats.data;
-  const review = s ? s.repetitions - s.correct : 0;
+  const review = s ? s.repetitions - s.correct - (s.uncertain ?? 0) : 0;
 
   return (
     <div className="page-enter">
@@ -138,7 +138,13 @@ export default function DashboardPage() {
                         />
                         <i
                           className="review"
-                          style={{ width: `${100 - (100 * row.correct) / row.repetitions}%` }}
+                          style={{
+                            width: `${(100 * (row.repetitions - row.correct - (row.uncertain ?? 0))) / row.repetitions}%`,
+                          }}
+                        />
+                        <i
+                          className="uncertain"
+                          style={{ width: `${(100 * (row.uncertain ?? 0)) / row.repetitions}%` }}
                         />
                       </div>
                     )}

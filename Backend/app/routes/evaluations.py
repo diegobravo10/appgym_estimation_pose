@@ -22,6 +22,7 @@ class EvaluationItem(BaseModel):
     duration_s: float
     repetitions: int
     correct: int
+    uncertain: int = 0          # sin veredicto (guardado en summary; las evaluaciones viejas no lo tienen)
     created_at: datetime
 
 
@@ -34,7 +35,7 @@ def _item(e: Evaluation, detail: bool = False) -> dict:
     data = {"id": e.id, "exercise": SLUG_BY_CODE.get(e.exercise, e.exercise), "view": e.view,
             "detected_view": e.detected_view, "mode": e.mode, "source_name": e.source_name,
             "duration_s": e.duration_s, "repetitions": e.repetitions, "correct": e.correct,
-            "created_at": e.created_at}
+            "uncertain": int((e.summary or {}).get("uncertain", 0)), "created_at": e.created_at}
     if detail:
         data.update(summary=e.summary or {}, results=e.results or [])
     return data
@@ -60,12 +61,17 @@ def stats(user: User = Depends(current_user), db: Session = Depends(get_db)) -> 
                func.max(Evaluation.created_at))
         .where(Evaluation.user_id == user.id).group_by(Evaluation.exercise)
     ).all()
+    uncertain: dict[str, int] = {}
+    for code, summary in db.execute(select(Evaluation.exercise, Evaluation.summary)
+                                    .where(Evaluation.user_id == user.id)).all():
+        uncertain[code] = uncertain.get(code, 0) + int((summary or {}).get("uncertain", 0))
     per = {SLUG_BY_CODE.get(code, code): {"sessions": n, "repetitions": int(reps or 0), "correct": int(ok or 0),
-                                         "last": last}
+                                         "uncertain": uncertain.get(code, 0), "last": last}
            for code, n, reps, ok, last in rows}
     return {"sessions": sum(v["sessions"] for v in per.values()),
             "repetitions": sum(v["repetitions"] for v in per.values()),
-            "correct": sum(v["correct"] for v in per.values()), "by_exercise": per}
+            "correct": sum(v["correct"] for v in per.values()),
+            "uncertain": sum(v["uncertain"] for v in per.values()), "by_exercise": per}
 
 
 def _own(evaluation_id: str, user: User, db: Session) -> Evaluation:

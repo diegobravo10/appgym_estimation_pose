@@ -49,3 +49,15 @@ def test_spanish_contractions():
         r = rep(n, "incorrecta", "respaldo_entrenador", trainer={"signal": "tronco", "peak_phase_pct": 80.0})
         coach.feedback(r)
         assert " a el " not in r["spoken"][-1]
+
+
+def test_uncertain_verdict_neither_praises_nor_breaks_streak():
+    coach = Coach("push_up", seed=4)
+    spoken = []
+    for r in [rep(1, "correcta"), rep(2, "sin_veredicto"), rep(3, "sin_veredicto", "pushup_cadera_alta_3d"),
+              rep(4, "correcta")]:
+        coach.feedback(r)
+        spoken.append(r["spoken"])
+    assert spoken[1] == ["2."]                                   # sin felicitar ni corregir
+    assert spoken[2][1] in ("Baja la cadera.", "Cuerpo en línea recta.", "Cadera alineada, no la subas.")
+    assert coach.streak == 2                                     # la racha sigue: 1 y 4 correctas

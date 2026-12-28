@@ -47,12 +47,16 @@ def clean(value: Any) -> Any:
     return value
 
 
+VERDICTS = {"correcta": "ok", "incorrecta": "review", "sin_veredicto": "uncertain"}
+
+
 def repetition(result: dict) -> dict:
     trainer = result.get("trainer")
     return clean({
         "number": result.get("number"), "start_s": result.get("start_s"), "end_s": result.get("end_s"),
         "duration_s": result.get("duration_s"), "view": result.get("view"),
-        "verdict": "ok" if result["verdict"] == "correcta" else "review",
+        # ok = bien, review = por corregir, uncertain = el modelo no está seguro (GYM3D_MARGEN_VEREDICTO)
+        "verdict": VERDICTS.get(result["verdict"], "review"),
         "by_rule": result.get("by_rule", False),
         "spoken": result.get("spoken"),
         "messages": [{"rule_id": m["rule_id"], "message": m["message"], "severity": m.get("severity")}
@@ -119,6 +123,7 @@ def summary(session: Any, duration_s: float) -> dict:
         "duration_s": round(duration_s, 2),
         "repetitions": len(results),
         "correct": sum(r["verdict"] == "ok" for r in results),
+        "uncertain": sum(r["verdict"] == "uncertain" for r in results),
         "camera_setup": clean(session.setup.to_dict()) if session.setup else None,
         "setup_warnings": [es(w) for w in session.setup.warnings] if session.setup else [],
         "view_warning": VIEW_NAMES.get(session.view_warning, session.view_warning) if session.view_warning else None,

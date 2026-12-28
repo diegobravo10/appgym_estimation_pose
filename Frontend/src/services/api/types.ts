@@ -25,7 +25,8 @@ export type Repetition = {
   end_s: number;
   duration_s: number | null;
   view: CameraView;
-  verdict: 'ok' | 'review';
+  /** uncertain = el modelo no está seguro: no se dice bien ni mal, solo las indicaciones. */
+  verdict: 'ok' | 'review' | 'uncertain';
   by_rule: boolean;
   /** Partes de la frase que se dice por voz (solo en vivo). */
   spoken?: string[] | null;
@@ -49,6 +50,8 @@ export type EvaluationItem = {
   duration_s: number;
   repetitions: number;
   correct: number;
+  /** Repeticiones sin veredicto (0 en evaluaciones anteriores al cambio). */
+  uncertain?: number;
   created_at: string;
 };
 
@@ -61,9 +64,10 @@ export type Stats = {
   sessions: number;
   repetitions: number;
   correct: number;
+  uncertain?: number;
   by_exercise: Record<
     string,
-    { sessions: number; repetitions: number; correct: number; last: string }
+    { sessions: number; repetitions: number; correct: number; uncertain?: number; last: string }
   >;
 };
 

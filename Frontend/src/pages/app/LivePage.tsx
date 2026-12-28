@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   CheckCircle2,
+  HelpCircle,
   Crosshair,
   ScanLine,
   Square,
@@ -36,7 +37,9 @@ function spoken(rep: Repetition) {
   if (rep.spoken?.length) return rep.spoken;
   return [
     `${rep.number}.`,
-    rep.verdict === 'ok' ? '¡Bien!' : (rep.messages[0]?.message ?? 'Revisa la técnica.'),
+    rep.verdict === 'ok'
+      ? '¡Bien!'
+      : (rep.messages[0]?.message ?? (rep.verdict === 'uncertain' ? '' : 'Revisa la técnica.')),
   ];
 }
 
@@ -193,11 +196,19 @@ export default function LivePage() {
     if (flash)
       guidance = {
         tone: flash.verdict,
-        icon: flash.verdict === 'ok' ? CheckCircle2 : AlertTriangle,
+        icon:
+          flash.verdict === 'ok'
+            ? CheckCircle2
+            : flash.verdict === 'uncertain'
+              ? HelpCircle
+              : AlertTriangle,
         text:
           flash.verdict === 'ok'
             ? `Repetición ${flash.number}: ${flash.spoken?.[1] ?? '¡bien!'}`
-            : (flash.messages[0]?.message ?? 'Revisa la técnica'),
+            : (flash.messages[0]?.message ??
+              (flash.verdict === 'uncertain'
+                ? `Repetición ${flash.number} contada`
+                : 'Revisa la técnica')),
       };
     else if (!live.pose)
       guidance = {

@@ -256,7 +256,13 @@ export const exercises: ExerciseConfig[] = [
       front: view(
         'flexiones',
         'front',
-        [{ ruleId: 'pushup_profundidad', message: 'Baja más el pecho, hasta acercarlo al piso.' }],
+        [
+          { ruleId: 'pushup_profundidad', message: 'Baja más el pecho, hasta acercarlo al piso.' },
+          {
+            ruleId: 'pushup_cadera_alta_3d',
+            message: 'Baja la cadera; mantén el cuerpo en línea recta.',
+          },
+        ],
         FRONT_SETUP,
       ),
       side: view(

@@ -4,6 +4,7 @@ import {
   Camera,
   CheckCircle2,
   Clock,
+  HelpCircle,
   Info,
   RotateCcw,
   Trash2,
@@ -45,7 +46,8 @@ export default function EvaluationPage() {
 
   const exercise = getExercise(data.exercise);
   const reps = [...data.results].sort((a, b) => a.number - b.number);
-  const review = data.repetitions - data.correct;
+  const uncertain = reps.filter((r) => r.verdict === 'uncertain').length;
+  const review = data.repetitions - data.correct - uncertain;
   // Correcciones más frecuentes de la sesión.
   const counts = new Map<string, number>();
   reps.forEach((rep) =>
@@ -113,6 +115,17 @@ export default function EvaluationPage() {
           </span>
           <b>{review}</b>
         </div>
+        {uncertain > 0 && (
+          <div
+            className="card stat"
+            title="El sistema no estuvo seguro; igual se muestran las indicaciones"
+          >
+            <span>
+              <HelpCircle size={15} /> Sin veredicto
+            </span>
+            <b>{uncertain}</b>
+          </div>
+        )}
         <div className="card stat">
           <span>
             <Clock size={15} /> Duración

@@ -43,6 +43,7 @@ RULE_CUES: dict[str, tuple[str, ...]] = {
     "tricep_brazo_estable": ("Fija los codos.", "Que los codos no se muevan.", "Codos quietos, mueve solo el antebrazo."),
     "pushup_profundidad": ("Baja más el pecho.", "Más abajo, pecho cerca del piso.", "Baja un poco más."),
     "pushup_cadera_alta": ("Baja la cadera.", "Cuerpo en línea recta.", "Cadera alineada, no la subas."),
+    "pushup_cadera_alta_3d": ("Baja la cadera.", "Cuerpo en línea recta.", "Cadera alineada, no la subas."),
     "pushup_codos_abiertos": ("Codos más pegados al cuerpo.", "Cierra los codos.", "No abras tanto los codos."),
     "press_extension": ("Extiende del todo los brazos.", "Brazos completamente estirados arriba.", "Termina el empuje arriba."),
     "press_altura": ("Sube más las mancuernas.", "Empuja hasta arriba de la cabeza.", "Más alto, por encima de la cabeza."),
@@ -128,6 +129,13 @@ class Coach:
         self.rewrite(result)
         parts = [_number(result["number"])]
         main = result["messages"][0] if result.get("messages") else None
+        if result["verdict"] == "sin_veredicto":
+            # El modelo no está seguro: no se felicita ni se corrige; solo se repite la indicación si una regla
+            # dio un detalle a cuidar. La racha no se suma ni se corta.
+            if main and main["rule_id"] in RULE_CUES:
+                parts.append(self._pick(main["rule_id"], RULE_CUES[main["rule_id"]]))
+            result["spoken"] = parts
+            return
         if result["verdict"] == "correcta":
             self.streak += 1
             if self.last_rule is not None:

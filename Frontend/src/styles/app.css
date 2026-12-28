@@ -288,6 +288,9 @@
 .ratio .review {
   background: var(--warn);
 }
+.ratio .uncertain {
+  background: #94a3b8;
+}
 
 /* ---------- Listas de evaluaciones ---------- */
 .eval-list {
@@ -669,6 +672,10 @@
   background: var(--warn);
   color: var(--white);
 }
+.guidance.uncertain .g-icon {
+  background: #64748b;
+  color: var(--white);
+}
 .stage-message {
   position: relative;
   z-index: 3;
@@ -864,6 +871,10 @@
   background: var(--warn-soft);
   color: var(--warn);
 }
+.verdict.uncertain {
+  background: rgba(100, 116, 139, 0.14);
+  color: #64748b;
+}
 .feed .verdict.ok {
   background: rgba(23, 150, 83, 0.18);
   color: #4ade80;
@@ -871,6 +882,10 @@
 .feed .verdict.review {
   background: rgba(217, 119, 6, 0.2);
   color: #fbbf24;
+}
+.feed .verdict.uncertain {
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
 }
 
 /* ---------- Subida de video ---------- */
@@ -1004,6 +1019,9 @@
 }
 .timeline .review {
   background: var(--warn);
+}
+.timeline .uncertain {
+  background: #94a3b8;
 }
 .freq {
   display: grid;
