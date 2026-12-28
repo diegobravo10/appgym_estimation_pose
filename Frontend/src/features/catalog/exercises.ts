@@ -248,7 +248,7 @@ export const exercises: ExerciseConfig[] = [
       'Detente si sientes molestias en hombros o muñecas.',
     ],
     joints: ['Hombros', 'Codos', 'Muñecas', 'Caderas', 'Tobillos'],
-    // Dataset v5 (40 personas, personas no vistas): diagonal 0.79, lateral 0.73, frontal 0.73.
+    // Modelo v8 (63 personas, personas no vistas): diagonal 0.78, lateral 0.77, frontal 0.68.
     recommendedView: 'diagonal',
     synchronized: false,
     views: {
@@ -320,6 +320,7 @@ export const exercises: ExerciseConfig[] = [
       'Reduce la carga si no puedes extender por completo los brazos.',
     ],
     joints: ['Hombros', 'Codos', 'Muñecas', 'Caderas'],
+    // Modelo v8 (63 personas, personas no vistas): frontal 0.78, diagonal 0.73, lateral 0.62.
     recommendedView: 'front',
     synchronized: false,
     views: {

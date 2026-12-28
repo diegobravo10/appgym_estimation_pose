@@ -44,7 +44,8 @@ class Settings:
 
     @property
     def models_dir(self) -> Path:
-        return self.artifacts / "models" / "produccion_v5"
+        # v8 en flexiones y press, v5 en sentadilla y tríceps (artifacts/models/produccion_app/production_models.json)
+        return self.artifacts / "models" / "produccion_app"
 
     @property
     def rules_json(self) -> Path:
