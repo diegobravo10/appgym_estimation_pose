@@ -49,7 +49,8 @@ class Settings:
 
     @property
     def rules_json(self) -> Path:
-        return self.artifacts / "feedback" / "reglas_v3" / "rules.json"
+        # v8: una regla por (ejercicio, vista, error), 2026-12-28 (gym3d scripts/reglas_v8.py). GYM3D_REGLAS=v3 = anteriores.
+        return self.artifacts / "feedback" / f"reglas_{os.environ.get('GYM3D_REGLAS', 'v8')}" / "rules.json"
 
     @property
     def professional_json(self) -> Path:

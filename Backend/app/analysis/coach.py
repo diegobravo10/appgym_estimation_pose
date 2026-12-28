@@ -22,7 +22,7 @@ PHASE_HALVES = {
     "standing_dumbbell_shoulder_press": ("la subida", "la bajada"),
 }
 
-# Formas cortas de decir cada regla validada (artifacts/feedback/reglas_v3/rules.json).
+# Formas cortas de decir cada regla validada (artifacts/feedback/reglas_v8/rules.json; también las de reglas_v3).
 RULE_CUES: dict[str, tuple[str, ...]] = {
     "squat_profundidad": ("Baja más la cadera.", "Más abajo, muslos paralelos al piso.", "Más profundidad en la bajada."),
     "squat_flexion_cadera": ("Lleva la cadera más atrás.", "Flexiona más la cadera.", "Cadera atrás y abajo."),
@@ -48,6 +48,16 @@ RULE_CUES: dict[str, tuple[str, ...]] = {
     "press_extension": ("Extiende del todo los brazos.", "Brazos completamente estirados arriba.", "Termina el empuje arriba."),
     "press_altura": ("Sube más las mancuernas.", "Empuja hasta arriba de la cabeza.", "Más alto, por encima de la cabeza."),
     "press_antebrazo": ("Antebrazos verticales.", "Mancuerna sobre el codo.", "Mantén los antebrazos rectos."),
+    # Reglas v8 (2026-12-28).
+    "squat_pies_escalonados": ("Pies a la par, no adelantes uno.", "Alinea los pies, uno junto al otro.",
+                               "Los dos pies a la misma altura."),
+    "squat_valgo": ("Rodillas hacia afuera.", "No juntes las rodillas.", "Rodillas en línea con los pies."),
+    "squat_talones": ("Talones en el piso.", "No levantes los talones.", "Apoya todo el pie."),
+    "pushup_cadera_hundida": ("Aprieta el abdomen.", "No dejes caer la cadera.", "Cuerpo en línea, cadera arriba."),
+    "pushup_extension": ("Estira del todo los brazos.", "Extiende completamente arriba.", "Termina la subida."),
+    "press_bajada_brazo": ("Baja hasta los hombros.", "Más bajada, mancuernas a los hombros.", "Recorrido completo abajo."),
+    "press_bajada_codo": ("Dobla más los codos al bajar.", "Baja hasta los hombros.", "Más bajada."),
+    "press_simetria": ("Sube los dos brazos a la par.", "Brazos parejos.", "Las dos mancuernas a la misma altura."),
 }
 
 # Señal de gym3d (SIGNAL_LABELS) → parte del cuerpo, para el respaldo.
