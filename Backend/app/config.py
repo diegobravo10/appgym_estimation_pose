@@ -49,8 +49,9 @@ class Settings:
 
     @property
     def rules_json(self) -> Path:
-        # v8: una regla por (ejercicio, vista, error), 2026-12-28 (gym3d scripts/reglas_v8.py). GYM3D_REGLAS=v3 = anteriores.
-        return self.artifacts / "feedback" / f"reglas_{os.environ.get('GYM3D_REGLAS', 'v8')}" / "rules.json"
+        # v9 (2026-12-28): una regla por error y vista, con umbral según el clasificador (gym3d scripts/retro_conjunta_v9.py).
+        # GYM3D_REGLAS=v8 o v3 vuelve a las anteriores.
+        return self.artifacts / "feedback" / f"reglas_{os.environ.get('GYM3D_REGLAS', 'v9')}" / "rules.json"
 
     @property
     def professional_json(self) -> Path:

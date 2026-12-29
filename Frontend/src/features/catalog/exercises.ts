@@ -3,8 +3,9 @@
  *
  * Fuente de verdad mientras no exista GET /api/v1/exercises (Etapa 4 del plan):
  *  - Ejercicios: gym3d.domain.Exercise (4 ejercicios del dataset multivista).
- *  - Reglas por vista: artifacts/feedback/reglas_v8/rules.json (46 reglas, 2026-12-28: una por ejercicio, vista y
- *    error, validadas contra el error confirmado con 64 personas; gym3d scripts/reglas_v8.py).
+ *  - Reglas por vista: artifacts/feedback/reglas_v9/rules.json (54 reglas, 2026-12-28: una por ejercicio, vista y
+ *    error, validadas contra el error confirmado; gym3d scripts/retro_conjunta_v9.py). Fuentes de cada criterio y
+ *    comprobación de este catálogo: docs/REGLAS_BIOMECANICAS.html de gym3d.
  *  - Videos: informativos en Frontend/video/, convertidos con scripts/prepare-reference-videos.sh.
  *
  * Para agregar un ejercicio: añadir una entrada aquí y sus tres videos. No se necesita
@@ -31,75 +32,108 @@ const DIAGONAL_SETUP =
 const FLOOR_SIDE_SETUP =
   'Coloca la cámara a tu costado, a unos 50–100 cm del suelo y a unos 2–2,5 m, para ver el cuerpo completo de la cabeza a los pies.';
 
-const squatDepth = {
+const squatProfundidad = {
   ruleId: 'squat_profundidad',
   message: 'Baja más la cadera, hasta que los muslos queden al menos paralelos al piso.',
 };
-const squatHipRange = {
-  ruleId: 'squat_rango_cadera',
-  message: 'Baja más: lleva la cadera hacia atrás y abajo.',
+const squatTronco = { ruleId: 'squat_tronco', message: 'Mantén el pecho más erguido.' };
+const squatTalones = {
+  ruleId: 'squat_talones',
+  message: 'Mantén los talones apoyados en el piso.',
 };
-// Reglas de rango de movimiento: no dependen de la altura de la cámara.
-const squatKneeRange = {
-  ruleId: 'squat_rango_rodilla',
-  message: 'Baja más: dobla más las rodillas en cada repetición.',
+const squatValgo = {
+  ruleId: 'squat_valgo',
+  message: 'Empuja las rodillas hacia afuera, alineadas con la punta de los pies.',
 };
-const squatDepthRange = {
-  ruleId: 'squat_rango_profundidad',
-  message: 'Baja más la cadera; la bajada se queda corta.',
+const squatRodillasAfuera = {
+  ruleId: 'squat_rodillas_afuera',
+  message: 'No abras de más las rodillas; que sigan la dirección de la punta de los pies.',
 };
-const squatHip = {
-  ruleId: 'squat_flexion_cadera',
-  message: 'Flexiona más la cadera; lleva la cadera hacia atrás y abajo.',
+const squatPiesJuntos = {
+  ruleId: 'squat_pies_juntos',
+  message: 'Separa los pies al ancho de los hombros.',
 };
-const tricepElbowsOpen = {
+const squatPiesAbiertos = {
+  ruleId: 'squat_pies_abiertos',
+  message: 'Junta un poco los pies, al ancho de los hombros.',
+};
+const squatPiesEscalonados = {
+  ruleId: 'squat_pies_escalonados',
+  message: 'Coloca los pies a la misma altura, uno al lado del otro.',
+};
+const pushupProfundidad = {
+  ruleId: 'pushup_profundidad',
+  message: 'Baja más el pecho, hasta acercarlo al piso.',
+};
+const pushupCodosAbiertos = {
+  ruleId: 'pushup_codos_abiertos',
+  message: 'Acerca más los codos al cuerpo.',
+};
+const pushupCaderaAlta = {
+  ruleId: 'pushup_cadera_alta',
+  message: 'Baja la cadera; mantén el cuerpo en línea recta.',
+};
+const pushupCaderaHundida = {
+  ruleId: 'pushup_cadera_hundida',
+  message: 'Aprieta el abdomen; no dejes caer la cadera.',
+};
+const pushupExtension = {
+  ruleId: 'pushup_extension',
+  message: 'Estira los brazos al subir, sin bloquear los codos.',
+};
+const tricepCodosAbiertos = {
   ruleId: 'tricep_codos_abiertos',
   message: 'Junta los codos; no los abras hacia los lados.',
 };
+const tricepDesvioLateral = {
+  ruleId: 'tricep_desvio_lateral',
+  message: 'Mantén la mancuerna centrada detrás de la cabeza; no la dejes ir a un lado.',
+};
+const tricepBrazoEstable = {
+  ruleId: 'tricep_brazo_estable',
+  message: 'Fija los codos; que no se muevan durante el ejercicio.',
+};
+const tricepBrazoVertical = {
+  ruleId: 'tricep_brazo_vertical',
+  message: 'Sube los codos: el brazo debe apuntar hacia arriba.',
+};
 const tricepExtension = {
   ruleId: 'tricep_extension',
-  message: 'Extiende completamente los codos arriba.',
+  message: 'Estira los codos arriba, sin bloquearlos.',
+};
+const tricepFlexion = {
+  ruleId: 'tricep_flexion',
+  message: 'Baja más la mancuerna por detrás de la cabeza, hasta doblar los codos a 90 grados.',
+};
+const tricepTronco = {
+  ruleId: 'tricep_tronco',
+  message: 'Mantén el tronco quieto y el abdomen firme.',
 };
 const pressExtension = {
   ruleId: 'press_extension',
   message: 'Extiende completamente los brazos arriba.',
 };
-const pressForearm = {
-  ruleId: 'press_antebrazo',
-  message: 'Mantén los antebrazos verticales, la mancuerna sobre el codo.',
-};
-const pressHeight = {
+const pressAltura = {
   ruleId: 'press_altura',
   message: 'Sube las mancuernas hasta arriba de la cabeza.',
 };
-const pressLowering = {
-  ruleId: 'press_bajada_brazo',
+const pressBajada = {
+  ruleId: 'press_bajada',
   message: 'Baja las mancuernas hasta la altura de los hombros.',
 };
-const squatFlexKnee = {
-  ruleId: 'squat_flexion_rodilla',
-  message: 'Dobla más las rodillas al bajar.',
+const pressAntebrazo = {
+  ruleId: 'press_antebrazo',
+  message: 'Mantén los antebrazos verticales, la mancuerna sobre el codo.',
 };
-const squatTrunk = { ruleId: 'squat_tronco', message: 'Mantén el pecho más erguido.' };
-const squatValgus = {
-  ruleId: 'squat_valgo',
-  message: 'Empuja las rodillas hacia afuera, alineadas con la punta de los pies.',
+const pressSimetria = { ruleId: 'press_simetria', message: 'Sube ambos brazos a la par.' };
+const pressLumbar = {
+  ruleId: 'press_lumbar',
+  message: 'No arquees la espalda; aprieta glúteos y abdomen.',
 };
-const squatFeetNarrow = {
-  ruleId: 'squat_pies_juntos',
-  message: 'Separa los pies al ancho de los hombros.',
-};
-const squatFeetWide = {
-  ruleId: 'squat_pies_abiertos',
-  message: 'Junta un poco los pies, al ancho de los hombros.',
-};
-const pushupDepth = {
-  ruleId: 'pushup_profundidad',
-  message: 'Baja más el pecho, hasta acercarlo al piso.',
-};
-const pushupHipHigh = {
-  ruleId: 'pushup_cadera_alta',
-  message: 'Baja la cadera; mantén el cuerpo en línea recta.',
+// Comprobación fija de gym3d.app.live (STANCE_RULE_ID), no de rules.json.
+const squatPiesAlineados = {
+  ruleId: 'squat_pies_alineados',
+  message: 'Coloca los pies a la par, a la misma altura; no adelantes un pie.',
 };
 
 export const exercises: ExerciseConfig[] = [
@@ -150,51 +184,34 @@ export const exercises: ExerciseConfig[] = [
         'sentadilla',
         'front',
         [
-          squatDepth,
-          squatHip,
-          squatFlexKnee,
-          squatKneeRange,
-          squatHipRange,
-          squatTrunk,
-          squatValgus,
-          { ruleId: 'squat_talones', message: 'Mantén los talones apoyados en el piso.' },
-          {
-            ruleId: 'squat_pies_escalonados',
-            message: 'Coloca los pies a la misma altura, uno al lado del otro.',
-          },
-          // También la comprobación fija de gym3d.app.live (feet_width_check).
-          squatFeetNarrow,
-          squatFeetWide,
+          squatProfundidad,
+          squatTronco,
+          squatTalones,
+          squatValgo,
+          squatRodillasAfuera,
+          squatPiesJuntos,
+          squatPiesAbiertos,
+          squatPiesEscalonados,
         ],
         FRONT_SETUP,
       ),
       side: view(
         'sentadilla',
         'side',
-        [
-          squatDepth,
-          squatHip,
-          // Validada con un dataset externo (Zenodo 17558630) y con el error confirmado.
-          squatTrunk,
-          {
-            // Comprobación fija de gym3d.app.live (STANCE_RULE_ID), no de rules.json.
-            ruleId: 'squat_pies_alineados',
-            message: 'Coloca los pies a la par, a la misma altura; no adelantes un pie.',
-          },
-        ],
+        [squatProfundidad, squatTronco, squatTalones, squatPiesJuntos, squatPiesAlineados],
         SIDE_SETUP,
       ),
       diagonal: view(
         'sentadilla',
         'diagonal',
         [
-          squatDepth,
-          squatKneeRange,
-          squatHipRange,
-          squatDepthRange,
-          squatValgus,
-          squatFeetNarrow,
-          squatFeetWide,
+          squatProfundidad,
+          squatTronco,
+          squatTalones,
+          squatValgo,
+          squatPiesJuntos,
+          squatPiesAbiertos,
+          squatPiesEscalonados,
         ],
         DIAGONAL_SETUP,
       ),
@@ -225,7 +242,7 @@ export const exercises: ExerciseConfig[] = [
       {
         title: 'Extensión',
         description:
-          'Extiende los codos hasta estirar por completo los brazos, sin mover la parte superior del brazo.',
+          'Extiende los codos hasta estirar los brazos, sin bloquearlos y sin mover la parte superior del brazo.',
       },
     ],
     safety: [
@@ -241,20 +258,24 @@ export const exercises: ExerciseConfig[] = [
         'extension-triceps',
         'front',
         [
-          tricepElbowsOpen,
+          tricepCodosAbiertos,
+          tricepDesvioLateral,
+          tricepBrazoEstable,
           tricepExtension,
-          {
-            ruleId: 'tricep_brazo_estable',
-            message: 'Fija los codos; que no se muevan durante el ejercicio.',
-          },
+          tricepFlexion,
         ],
         FRONT_SETUP,
       ),
-      side: view('extension-triceps', 'side', [tricepExtension], SIDE_SETUP),
+      side: view(
+        'extension-triceps',
+        'side',
+        [tricepBrazoVertical, tricepExtension, tricepFlexion, tricepTronco],
+        SIDE_SETUP,
+      ),
       diagonal: view(
         'extension-triceps',
         'diagonal',
-        [tricepElbowsOpen, tricepExtension],
+        [tricepBrazoVertical, tricepExtension, tricepFlexion],
         DIAGONAL_SETUP,
       ),
     },
@@ -299,37 +320,25 @@ export const exercises: ExerciseConfig[] = [
       front: view(
         'flexiones',
         'front',
-        [
-          {
-            ruleId: 'pushup_cadera_alta_3d',
-            message: 'Baja la cadera; mantén el cuerpo en línea recta.',
-          },
-        ],
+        [pushupProfundidad, pushupCaderaAlta, pushupExtension],
         FRONT_SETUP,
       ),
       side: view(
         'flexiones',
         'side',
         [
-          pushupHipHigh,
-          {
-            ruleId: 'pushup_cadera_hundida',
-            message: 'Aprieta el abdomen; no dejes caer la cadera.',
-          },
-          { ruleId: 'pushup_codos_abiertos', message: 'Acerca más los codos al cuerpo.' },
-          { ruleId: 'pushup_rango', message: 'Haz el recorrido completo: baja más el pecho.' },
-          pushupDepth,
+          pushupProfundidad,
+          pushupCodosAbiertos,
+          pushupCaderaAlta,
+          pushupCaderaHundida,
+          pushupExtension,
         ],
         FLOOR_SIDE_SETUP,
       ),
       diagonal: view(
         'flexiones',
         'diagonal',
-        [
-          pushupDepth,
-          pushupHipHigh,
-          { ruleId: 'pushup_extension', message: 'Extiende completamente los brazos al subir.' },
-        ],
+        [pushupProfundidad, pushupCaderaAlta, pushupExtension],
         DIAGONAL_SETUP,
       ),
     },
@@ -376,20 +385,14 @@ export const exercises: ExerciseConfig[] = [
       front: view(
         'press-militar',
         'front',
-        [
-          pressExtension,
-          pressHeight,
-          pressForearm,
-          pressLowering,
-          { ruleId: 'press_simetria', message: 'Sube ambos brazos a la par.' },
-        ],
+        [pressExtension, pressAltura, pressBajada, pressAntebrazo, pressSimetria],
         FRONT_SETUP,
       ),
-      side: view('press-militar', 'side', [pressLowering], SIDE_SETUP),
+      side: view('press-militar', 'side', [pressAltura, pressBajada, pressLumbar], SIDE_SETUP),
       diagonal: view(
         'press-militar',
         'diagonal',
-        [pressExtension, pressHeight, pressForearm, pressLowering],
+        [pressExtension, pressAltura, pressBajada, pressLumbar],
         DIAGONAL_SETUP,
       ),
     },

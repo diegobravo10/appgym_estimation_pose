@@ -22,7 +22,7 @@ PHASE_HALVES = {
     "standing_dumbbell_shoulder_press": ("la subida", "la bajada"),
 }
 
-# Formas cortas de decir cada regla validada (artifacts/feedback/reglas_v8/rules.json; también las de reglas_v3).
+# Formas cortas de decir cada regla validada (artifacts/feedback/reglas_v9/rules.json; también las de v8 y v3).
 RULE_CUES: dict[str, tuple[str, ...]] = {
     "squat_profundidad": ("Baja más la cadera.", "Más abajo, muslos paralelos al piso.", "Más profundidad en la bajada."),
     "squat_flexion_cadera": ("Lleva la cadera más atrás.", "Flexiona más la cadera.", "Cadera atrás y abajo."),
@@ -39,7 +39,7 @@ RULE_CUES: dict[str, tuple[str, ...]] = {
     "tricep_brazo_vertical": ("Brazos verticales, codos al techo.", "Sube los codos, apuntando al techo.",
                               "Mantén los brazos rectos hacia arriba."),
     "tricep_codos_abiertos": ("Junta los codos.", "No abras los codos.", "Codos cerrados, cerca de la cabeza."),
-    "tricep_extension": ("Extiende del todo arriba.", "Estira completamente los codos.", "Termina la extensión arriba."),
+    "tricep_extension": ("Estira más los codos arriba.", "Termina la extensión, sin bloquear.", "Brazos estirados arriba."),
     "tricep_brazo_estable": ("Fija los codos.", "Que los codos no se muevan.", "Codos quietos, mueve solo el antebrazo."),
     "pushup_profundidad": ("Baja más el pecho.", "Más abajo, pecho cerca del piso.", "Baja un poco más."),
     "pushup_cadera_alta": ("Baja la cadera.", "Cuerpo en línea recta.", "Cadera alineada, no la subas."),
@@ -54,10 +54,19 @@ RULE_CUES: dict[str, tuple[str, ...]] = {
     "squat_valgo": ("Rodillas hacia afuera.", "No juntes las rodillas.", "Rodillas en línea con los pies."),
     "squat_talones": ("Talones en el piso.", "No levantes los talones.", "Apoya todo el pie."),
     "pushup_cadera_hundida": ("Aprieta el abdomen.", "No dejes caer la cadera.", "Cuerpo en línea, cadera arriba."),
-    "pushup_extension": ("Estira del todo los brazos.", "Extiende completamente arriba.", "Termina la subida."),
+    "pushup_extension": ("Estira más los brazos arriba.", "Termina la subida, sin bloquear.", "Sube hasta estirar los brazos."),
     "press_bajada_brazo": ("Baja hasta los hombros.", "Más bajada, mancuernas a los hombros.", "Recorrido completo abajo."),
     "press_bajada_codo": ("Dobla más los codos al bajar.", "Baja hasta los hombros.", "Más bajada."),
     "press_simetria": ("Sube los dos brazos a la par.", "Brazos parejos.", "Las dos mancuernas a la misma altura."),
+    # Reglas v9 (2026-12-28): una por error, con las medidas de gym3d.feedback.measures.
+    "squat_rodillas_afuera": ("No abras tanto las rodillas.", "Rodillas hacia la punta de los pies.",
+                              "Rodillas en línea con los pies."),
+    "tricep_flexion": ("Baja más la mancuerna.", "Dobla más los codos al bajar.", "Más bajada, detrás de la cabeza."),
+    "tricep_desvio_lateral": ("Mancuerna al centro, detrás de la cabeza.", "No dejes ir la mancuerna a un lado.",
+                              "Baja recto, sin desviarte."),
+    "tricep_tronco": ("Tronco quieto.", "Abdomen firme, no te balancees.", "No muevas la espalda."),
+    "press_bajada": ("Baja hasta los hombros.", "Más bajada, mancuernas a los hombros.", "Recorrido completo abajo."),
+    "press_lumbar": ("No arquees la espalda.", "Aprieta glúteos y abdomen.", "Tronco recto al empujar."),
 }
 
 # Señal de gym3d (SIGNAL_LABELS) → parte del cuerpo, para el respaldo.

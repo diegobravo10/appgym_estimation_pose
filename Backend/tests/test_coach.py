@@ -1,4 +1,4 @@
-from app.analysis.coach import Coach, phrases
+from app.analysis.coach import RULE_CUES, Coach, phrases
 
 
 def rep(n, verdict, rule=None, severity=0.2, trainer=None):
@@ -61,3 +61,12 @@ def test_uncertain_verdict_neither_praises_nor_breaks_streak():
     assert spoken[1] == ["2."]                                   # sin felicitar ni corregir
     assert spoken[2][1] in ("Baja la cadera.", "Cuerpo en línea recta.", "Cadera alineada, no la subas.")
     assert coach.streak == 2                                     # la racha sigue: 1 y 4 correctas
+
+
+def test_every_installed_rule_has_spoken_phrases():
+    import json
+
+    from app.config import Settings
+
+    rules = json.loads(Settings().rules_json.read_text(encoding="utf-8"))["rules"]
+    assert rules and {r["rule_id"] for r in rules} <= set(RULE_CUES)
