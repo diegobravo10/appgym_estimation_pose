@@ -98,7 +98,7 @@ def setup_info(session: Any) -> dict | None:
             "warnings": [es(w) for w in session.setup.warnings]}
 
 
-def state(session: Any, seq: int) -> dict:
+def state(session: Any, seq: int, wave: dict | None = None) -> dict:
     return clean({
         "type": "state", "seq": seq,
         "pose": bool(session.last_pose is not None and session.last_pose.valid),
@@ -109,6 +109,7 @@ def state(session: Any, seq: int) -> dict:
         "setup": setup_info(session),
         "notice": es(session.notice) or None,
         "angle": _display_angle(session),
+        "wave": wave,       # punto de la gráfica en vivo (analysis/wave.py)
         "reps": len(session.results),
         "timings": {k: round(v, 1) for k, v in session.timings.items()},
     })

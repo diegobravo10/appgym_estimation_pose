@@ -8,6 +8,7 @@
 import type { Repetition, ViewChoice } from '../../services/api/types';
 import type { CameraView } from '../catalog/types';
 import type { Landmarks } from './skeleton';
+import type { IdealWave, WavePoint } from './wave';
 
 export type LiveState = {
   type: 'state';
@@ -21,6 +22,7 @@ export type LiveState = {
   setup: { active: boolean; status: string; progress: number; warnings: string[] } | null;
   notice: string | null;
   angle: { label: string; value: number } | null;
+  wave: WavePoint | null;
   reps: number;
   timings: { pose_ms: number; depth_ms: number; classify_ms: number };
 };
@@ -29,6 +31,7 @@ export type LiveEvent =
   | { type: 'status'; state: 'loading' }
   | { type: 'ready'; setup: boolean; phrases: string[] }
   | LiveState
+  | ({ type: 'ideal' } & IdealWave)
   | ({ type: 'rep' } & Repetition)
   | { type: 'summary'; evaluation_id: string | null; repetitions: number }
   | { type: 'error'; message: string }

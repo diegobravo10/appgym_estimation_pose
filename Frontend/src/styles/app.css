@@ -575,12 +575,71 @@
   background: #05080d;
   color: var(--white);
 }
+.live-main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
 .stage {
   position: relative;
+  flex: 1;
   display: grid;
   place-items: center;
-  min-height: 100vh;
+  min-height: 0;
   overflow: hidden;
+}
+.wave {
+  position: relative;
+  flex: none;
+  height: clamp(150px, 24vh, 230px);
+  display: flex;
+  flex-direction: column;
+  background: var(--navy);
+  border-top: 1px solid var(--navy-line);
+}
+.wave header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 10px 16px 4px;
+  font-size: 13px;
+}
+.wave header b {
+  margin-right: auto;
+}
+.wave canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.wave p {
+  position: absolute;
+  inset: 50% 0 auto;
+  text-align: center;
+  font-size: 14px;
+  color: var(--on-dark-muted);
+}
+.wave-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--on-dark);
+}
+.wave-key::before {
+  content: '';
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: #3987e5;
+}
+.wave-key.band::before {
+  height: 12px;
+  opacity: 0.35;
+}
+.wave-key.user::before {
+  background: var(--yellow);
 }
 .stage video,
 .stage canvas {
@@ -1115,8 +1174,8 @@ details.tech p {
   .live {
     grid-template-columns: 1fr;
   }
-  .stage {
-    min-height: 70vh;
+  .live-main {
+    height: 88vh;
   }
   .live-side {
     height: auto;

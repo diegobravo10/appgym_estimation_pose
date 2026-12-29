@@ -104,3 +104,39 @@ def test_uncertain_saved_in_list_and_stats(client, user):
     items = client.get("/api/v1/evaluations").json()
     assert items[0]["uncertain"] == 1
     assert client.get("/api/v1/evaluations/stats").json()["uncertain"] == 1
+
+
+def test_wave_follows_each_repetition(tmp_path):
+    """Una onda ideal por repetición, nada mientras se mide la cámara y aviso si la vista cambia."""
+    import json
+    import math
+    import sys
+    from types import SimpleNamespace
+
+    from app.analysis.wave import WaveFeed
+    from app.config import Settings
+    sys.path.insert(0, str(Settings().gym3d_root / "src"))
+    dip = [1 - 0.25 * (1 - math.cos(2 * math.pi * i / 100)) for i in range(101)]
+    wave = {"label": "Altura de la cadera", "starts_high": True, "ideal": dip, "low": dip, "high": dip,
+            "duration_s": 2.4, "duration_range_s": [1.5, 3.5]}
+    path = tmp_path / "onda.json"
+    path.write_text(json.dumps({"waves": {f"bodyweight_squat|{v}": wave for v in ("front", "side")}}))
+    feed = WaveFeed(path, "bodyweight_squat")
+    session = SimpleNamespace(view_known=True, view="front", rows=[], setting_up=True, plank_ready=False)
+    points, ideals = [], []
+    for i in range(15 * 13):                                     # 3 s quieto y 5 repeticiones de 2 s a 15 FPS
+        t = i / 15
+        session.setting_up = t < 3
+        height = 400 * (1 if t < 3 else 1 - 0.25 * (1 - math.cos(math.pi * (t - 3))))
+        session.rows = [{"timestamp_s": t, "hip_height_px": height}]
+        session.view = "front" if t < 8 else "side"
+        ideal, point = feed.update(session)
+        ideals += [ideal["view"]] if ideal else []
+        points.append(point)
+    assert all(p is None for p in points[:45])
+    starts = sorted({p["start"] for p in points if p and p["start"] is not None})
+    assert len(starts) == 5
+    assert all(abs(s - (3 + 2 * k)) < 0.35 for k, s in enumerate(starts))
+    assert abs(points[-1]["duration"] - 2.0) < 0.25              # toma el ritmo de la persona
+    assert ideals == ["front", "side"]
+    assert WaveFeed(tmp_path / "no_existe.json", "bodyweight_squat").update(session) == (None, None)

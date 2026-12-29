@@ -15,6 +15,8 @@ import { LiveClient, type LiveEvent, type LiveState } from '../../features/analy
 import { drawSkeleton } from '../../features/analysis/skeleton';
 import { CAMERA_ERRORS, useCamera } from '../../features/analysis/useCamera';
 import { preloadVoice, speak, stopVoice } from '../../features/analysis/voice';
+import { WaveStore } from '../../features/analysis/wave';
+import WaveChart from '../../features/analysis/WaveChart';
 import { getExercise } from '../../features/catalog/exercises';
 import { VIEW_LABELS, VIEW_ORDER, type CameraView } from '../../features/catalog/types';
 import RepCard from '../../features/results/RepCard';
@@ -69,6 +71,8 @@ export default function LivePage() {
   const startPhrases = useRef<string[]>([]);
   const [started, setStarted] = useState(false);
   const [go, setGo] = useState(false);
+  const [wave] = useState(() => new WaveStore());
+  const [waveLabel, setWaveLabel] = useState<string | null>(null);
 
   voiceRef.current = voiceOn;
 
@@ -89,8 +93,13 @@ export default function LivePage() {
         // Sin medición de cámara (flexiones) se empieza de inmediato.
         if (!event.setup) setStarted(true);
         break;
+      case 'ideal':
+        wave.setIdeal(event);
+        setWaveLabel(event.label);
+        break;
       case 'state': {
         setLive(event);
+        if (event.wave) wave.push(event.wave);
         if (canvasRef.current) drawSkeleton(canvasRef.current, event.landmarks);
         const nowActive = event.setup?.active ?? false;
         if (setupActive.current === true && !nowActive) {
@@ -230,100 +239,103 @@ export default function LivePage() {
 
   return (
     <div className="live">
-      <div className={`stage ${facing === 'user' ? 'mirror' : ''}`}>
-        <video ref={videoRef} muted playsInline onLoadedMetadata={sizeCanvas} />
-        <canvas ref={canvasRef} />
+      <div className="live-main">
+        <div className={`stage ${facing === 'user' ? 'mirror' : ''}`}>
+          <video ref={videoRef} muted playsInline onLoadedMetadata={sizeCanvas} />
+          <canvas ref={canvasRef} />
 
-        <span className="hud top">
-          <span className="live-dot" /> {exercise.name}
-        </span>
-        <div className="stage-status">
-          <span className={`pill ${pill.tone}`}>{pill.text}</span>
-        </div>
+          <span className="hud top">
+            <span className="live-dot" /> {exercise.name}
+          </span>
+          <div className="stage-status">
+            <span className={`pill ${pill.tone}`}>{pill.text}</span>
+          </div>
 
-        {cameraError ? (
-          <div className="stage-message">
-            <AlertTriangle size={32} color="var(--warn)" />
-            <h2>No se pudo abrir la cámara</h2>
-            <p>{CAMERA_ERRORS[cameraError]}</p>
-            <button className="btn btn-primary" onClick={() => void start(facingParam)}>
-              Reintentar
-            </button>
-          </div>
-        ) : phase === 'failed' ? (
-          <div className="stage-message">
-            <AlertTriangle size={32} color="var(--error)" />
-            <h2>El análisis se detuvo</h2>
-            <p>{failure}</p>
-            {reps.length > 0 && (
-              <p>Las {reps.length} repeticiones analizadas quedaron guardadas en tu historial.</p>
-            )}
-            <Link className="btn btn-primary" to="/app/en-vivo">
-              Volver a empezar
-            </Link>
-          </div>
-        ) : phase === 'empty' ? (
-          <div className="stage-message">
-            <ScanLine size={32} color="var(--yellow)" />
-            <h2>No se detectaron repeticiones</h2>
-            <p>Asegúrate de que todo tu cuerpo se vea y haz repeticiones completas.</p>
-            <Link className="btn btn-primary" to="/app/en-vivo">
-              Intentar de nuevo
-            </Link>
-          </div>
-        ) : (
-          (phase === 'connecting' || phase === 'loading' || phase === 'camera') && (
+          {cameraError ? (
             <div className="stage-message">
-              <span className="spinner" />
-              <p>
-                {phase === 'loading'
-                  ? 'El servidor está cargando los modelos (unos segundos)…'
-                  : pill.text + '…'}
-              </p>
+              <AlertTriangle size={32} color="var(--warn)" />
+              <h2>No se pudo abrir la cámara</h2>
+              <p>{CAMERA_ERRORS[cameraError]}</p>
+              <button className="btn btn-primary" onClick={() => void start(facingParam)}>
+                Reintentar
+              </button>
             </div>
-          )
-        )}
+          ) : phase === 'failed' ? (
+            <div className="stage-message">
+              <AlertTriangle size={32} color="var(--error)" />
+              <h2>El análisis se detuvo</h2>
+              <p>{failure}</p>
+              {reps.length > 0 && (
+                <p>Las {reps.length} repeticiones analizadas quedaron guardadas en tu historial.</p>
+              )}
+              <Link className="btn btn-primary" to="/app/en-vivo">
+                Volver a empezar
+              </Link>
+            </div>
+          ) : phase === 'empty' ? (
+            <div className="stage-message">
+              <ScanLine size={32} color="var(--yellow)" />
+              <h2>No se detectaron repeticiones</h2>
+              <p>Asegúrate de que todo tu cuerpo se vea y haz repeticiones completas.</p>
+              <Link className="btn btn-primary" to="/app/en-vivo">
+                Intentar de nuevo
+              </Link>
+            </div>
+          ) : (
+            (phase === 'connecting' || phase === 'loading' || phase === 'camera') && (
+              <div className="stage-message">
+                <span className="spinner" />
+                <p>
+                  {phase === 'loading'
+                    ? 'El servidor está cargando los modelos (unos segundos)…'
+                    : pill.text + '…'}
+                </p>
+              </div>
+            )
+          )}
 
-        {phase === 'running' && (
-          <div className="rep-counter">
-            <b>{live?.reps ?? 0}</b>
-            <span>repeticiones</span>
-          </div>
-        )}
-        {measuring && live && (
-          <div className="countdown" role="status">
-            {live.pose && (setup?.progress ?? 0) > 0 ? (
-              <>
-                <b key={Math.ceil(3 * (1 - (setup?.progress ?? 0)))}>
-                  {Math.max(1, Math.ceil(3 * (1 - (setup?.progress ?? 0))))}
-                </b>
-                <span>Quédate quieto</span>
-                <i style={{ width: `${Math.round(100 * (setup?.progress ?? 0))}%` }} />
-              </>
-            ) : (
-              <>
-                <Crosshair size={40} />
-                <span>
-                  {live.pose ? 'Quédate quieto 3 segundos' : 'Colócate de cuerpo completo'}
-                </span>
-                <small>{setup?.status}</small>
-              </>
-            )}
-          </div>
-        )}
-        {go && (
-          <div className="countdown go" role="status">
-            <b>¡Comienza!</b>
-          </div>
-        )}
-        {guidance && (
-          <div className={`guidance ${guidance.tone}`} key={guidance.text}>
-            <span className="g-icon">
-              <guidance.icon size={20} />
-            </span>
-            {guidance.text}
-          </div>
-        )}
+          {phase === 'running' && (
+            <div className="rep-counter">
+              <b>{live?.reps ?? 0}</b>
+              <span>repeticiones</span>
+            </div>
+          )}
+          {measuring && live && (
+            <div className="countdown" role="status">
+              {live.pose && (setup?.progress ?? 0) > 0 ? (
+                <>
+                  <b key={Math.ceil(3 * (1 - (setup?.progress ?? 0)))}>
+                    {Math.max(1, Math.ceil(3 * (1 - (setup?.progress ?? 0))))}
+                  </b>
+                  <span>Quédate quieto</span>
+                  <i style={{ width: `${Math.round(100 * (setup?.progress ?? 0))}%` }} />
+                </>
+              ) : (
+                <>
+                  <Crosshair size={40} />
+                  <span>
+                    {live.pose ? 'Quédate quieto 3 segundos' : 'Colócate de cuerpo completo'}
+                  </span>
+                  <small>{setup?.status}</small>
+                </>
+              )}
+            </div>
+          )}
+          {go && (
+            <div className="countdown go" role="status">
+              <b>¡Comienza!</b>
+            </div>
+          )}
+          {guidance && (
+            <div className={`guidance ${guidance.tone}`} key={guidance.text}>
+              <span className="g-icon">
+                <guidance.icon size={20} />
+              </span>
+              {guidance.text}
+            </div>
+          )}
+        </div>
+        {phase === 'running' && <WaveChart store={wave} label={waveLabel} />}
       </div>
 
       <aside className="live-side">

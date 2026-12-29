@@ -6,6 +6,7 @@ Protocolo
             (como máximo un frame en vuelo: el siguiente se envía al recibir "state")
   cliente → {"type":"stop"} | {"type":"remeasure"}
   servidor → {"type":"status","state":"loading"} · {"type":"ready"} · {"type":"state",...}
+             {"type":"ideal",...} (onda ideal de la vista; se repite si la vista automática cambia)
              {"type":"rep",...} · {"type":"summary","evaluation_id":...} · {"type":"error","message":...}
 """
 from __future__ import annotations
@@ -22,6 +23,7 @@ from ..analysis import serialize
 from ..analysis.coach import Coach, phrases
 from ..analysis.engine import SETUP_SECONDS_LIVE
 from ..analysis.store import save_evaluation
+from ..analysis.wave import WaveFeed
 from ..catalog import EXERCISES, VIEW_OPTIONS, code_for
 from ..security import websocket_user
 
@@ -40,6 +42,7 @@ class Live:
         self.last_t = -1.0
         self.t = 0.0
         self.coach = Coach(code_for(exercise))
+        self.wave = WaveFeed(engine.settings.wave_json, code_for(exercise))
 
     def open(self) -> None:
         self.session = self.engine.new_session(code_for(self.exercise), self.view, SETUP_SECONDS_LIVE)
@@ -133,7 +136,10 @@ async def live(websocket: WebSocket) -> None:
                     if result.get("verdict") in ("correcta", "incorrecta", "sin_veredicto"):
                         runner.coach.feedback(result)
                         await websocket.send_json({"type": "rep", **serialize.repetition(result)})
-                await websocket.send_json(serialize.state(runner.session, seq))
+                ideal, point = runner.wave.update(runner.session)
+                if ideal is not None:
+                    await websocket.send_json(ideal)
+                await websocket.send_json(serialize.state(runner.session, seq, point))
             elif (text := message.get("text")) is not None:
                 command = json.loads(text).get("type")
                 if command == "stop":

@@ -57,6 +57,11 @@ class Settings:
         return self.artifacts / "professional" / "entrenador_01" / "professional_references.json"
 
     @property
+    def wave_json(self) -> Path:
+        # Onda ideal de la gráfica en vivo (gym3d scripts/onda_ideal.py)
+        return self.artifacts / "professional" / "onda_ideal" / "onda_ideal.json"
+
+    @property
     def calibration_json(self) -> Path:
         return self.artifacts / "calibration" / "calibration_reference.json"
 
