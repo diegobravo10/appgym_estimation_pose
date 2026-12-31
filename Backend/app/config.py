@@ -46,6 +46,7 @@ class Settings:
     def models_dir(self) -> Path:
         # v8 en flexiones y press, v5 en sentadilla, v9 en tríceps (artifacts/models/produccion_app/production_models.json)
         # Sentadilla suma además los modelos de secuencia v10 (gym3d docs/EXACTITUD_V10.md; GYM3D_SECUENCIA=0 los apaga)
+        # Menos press: <ejercicio>_errores.joblib, la indicación de la serie (mismo documento, sección 12; GYM3D_INDICACION_SERIE=0 la apaga)
         return self.artifacts / "models" / "produccion_app"
 
     @property

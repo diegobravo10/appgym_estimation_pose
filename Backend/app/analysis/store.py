@@ -13,7 +13,7 @@ def save_evaluation(user_id: str, slug: str, view: str, mode: str, summary: dict
             mode=mode, source_name=source_name, duration_s=summary["duration_s"],
             repetitions=summary["repetitions"], correct=summary["correct"], results=summary["results"],
             summary={**{k: summary[k] for k in ("camera_setup", "setup_warnings", "view_warning")},
-                     "uncertain": summary.get("uncertain", 0)},
+                     "uncertain": summary.get("uncertain", 0), "advice": summary.get("advice")},
         )
         db.add(item)
         db.commit()

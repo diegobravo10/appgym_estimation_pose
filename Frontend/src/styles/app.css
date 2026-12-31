@@ -1082,6 +1082,31 @@
 .timeline .uncertain {
   background: #94a3b8;
 }
+.advice {
+  border-left: 4px solid var(--warn);
+  margin-top: 20px;
+}
+.advice .step-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.advice .main {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.advice .second {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.advice .second span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
 .freq {
   display: grid;
   gap: 14px;

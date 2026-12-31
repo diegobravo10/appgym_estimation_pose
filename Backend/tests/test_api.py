@@ -140,3 +140,18 @@ def test_wave_follows_each_repetition(tmp_path):
     assert abs(points[-1]["duration"] - 2.0) < 0.25              # toma el ritmo de la persona
     assert ideals == ["front", "side"]
     assert WaveFeed(tmp_path / "no_existe.json", "bodyweight_squat").update(session) == (None, None)
+
+
+def test_series_advice_in_summary_and_detail(client, user):
+    from types import SimpleNamespace
+
+    from app.analysis import serialize
+    advice = {"main": {"error": "talones", "rule_id": "squat_talones", "message": "Mantén los talones apoyados en el piso.", "p": 0.7}, "second": None}
+    session = SimpleNamespace(exercise="bodyweight_squat", results=[], auto_view=False, setup=None, view_warning=None, series_advice=lambda: advice)
+    summary = serialize.summary(session, 5.0)
+    assert summary["advice"] == {"main": {"rule_id": "squat_talones", "message": advice["main"]["message"]}, "second": None}   # sin puntajes
+    from app.analysis.store import save_evaluation
+    saved = save_evaluation(user["id"], "sentadilla", "side", "live", summary)
+    assert client.get(f"/api/v1/evaluations/{saved}").json()["summary"]["advice"]["main"]["rule_id"] == "squat_talones"
+    session.series_advice = lambda: None
+    assert serialize.summary(session, 5.0)["advice"] is None

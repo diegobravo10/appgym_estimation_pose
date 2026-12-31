@@ -97,7 +97,7 @@ async def live(websocket: WebSocket) -> None:
         if runner is None or runner.session is None or saved or not runner.session.results:
             return None
         saved = True
-        summary = serialize.summary(runner.session, runner.t)
+        summary = await loop.run_in_executor(runner.pool, serialize.summary, runner.session, runner.t)
         return await loop.run_in_executor(None, save_evaluation, user.id, runner.exercise, runner.view, "live", summary)
 
     try:

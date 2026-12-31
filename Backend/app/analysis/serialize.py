@@ -115,6 +115,14 @@ def state(session: Any, seq: int, wave: dict | None = None) -> dict:
     })
 
 
+def series_advice(session: Any) -> dict | None:
+    """Indicación de la serie entera (gym3d.feedback.series): error principal y segunda posibilidad, sin puntajes."""
+    advice = session.series_advice() if hasattr(session, "series_advice") else None
+    if not advice:
+        return None
+    return {k: {"rule_id": m["rule_id"], "message": m["message"]} if (m := advice.get(k)) else None for k in ("main", "second")}
+
+
 def summary(session: Any, duration_s: float) -> dict:
     """Mismo resumen que run_live, más lo que la web necesita para el historial."""
     results = [repetition(r) for r in session.results]
@@ -128,5 +136,6 @@ def summary(session: Any, duration_s: float) -> dict:
         "camera_setup": clean(session.setup.to_dict()) if session.setup else None,
         "setup_warnings": [es(w) for w in session.setup.warnings] if session.setup else [],
         "view_warning": VIEW_NAMES.get(session.view_warning, session.view_warning) if session.view_warning else None,
+        "advice": series_advice(session),
         "results": results,
     }

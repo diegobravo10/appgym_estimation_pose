@@ -7,6 +7,7 @@ import {
   HelpCircle,
   Info,
   RotateCcw,
+  Target,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -54,6 +55,7 @@ export default function EvaluationPage() {
     rep.messages.forEach((m) => counts.set(m.message, (counts.get(m.message) ?? 0) + 1)),
   );
   const frequent = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const advice = data.summary.advice;
   const warnings = [...(data.summary.setup_warnings ?? [])];
   if (data.summary.view_warning)
     warnings.push(`La cámara parecía estar en vista ${data.summary.view_warning}.`);
@@ -134,6 +136,21 @@ export default function EvaluationPage() {
         </div>
       </section>
 
+      {advice && (
+        <section className="card card-pad advice" aria-label="Lo principal de esta serie">
+          <h3 className="step-title">
+            <Target size={17} /> Lo principal de esta serie
+          </h3>
+          <p className="main">{advice.main.message}</p>
+          {advice.second && (
+            <p className="second">
+              <span>También puede ser</span>
+              {advice.second.message}
+            </p>
+          )}
+        </section>
+      )}
+
       <div className="result-grid">
         <section>
           <h2 className="step-title">Cada repetición</h2>
@@ -145,9 +162,13 @@ export default function EvaluationPage() {
         </section>
         <aside className="stack">
           <section className="card card-pad">
-            <h3 className="step-title">Qué mejorar</h3>
+            <h3 className="step-title">{advice ? 'Avisos por repetición' : 'Qué mejorar'}</h3>
             {frequent.length === 0 ? (
-              <p className="muted">Ninguna corrección en esta sesión. ¡Buen trabajo!</p>
+              <p className="muted">
+                {advice || review > 0
+                  ? 'Ningún aviso concreto en las repeticiones.'
+                  : 'Ninguna corrección en esta sesión. ¡Buen trabajo!'}
+              </p>
             ) : (
               <div className="freq">
                 {frequent.map(([message, count]) => (

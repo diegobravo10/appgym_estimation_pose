@@ -55,8 +55,19 @@ export type EvaluationItem = {
   created_at: string;
 };
 
+/** Indicación de la serie entera: error principal y otra posibilidad. */
+export type SeriesAdvice = {
+  main: { rule_id: string; message: string };
+  second: { rule_id: string; message: string } | null;
+};
+
 export type EvaluationDetail = EvaluationItem & {
-  summary: { setup_warnings?: string[]; view_warning?: string | null };
+  summary: {
+    setup_warnings?: string[];
+    view_warning?: string | null;
+    /** null = serie sin error claro; no existe en evaluaciones anteriores al cambio. */
+    advice?: SeriesAdvice | null;
+  };
   results: Repetition[];
 };
 
